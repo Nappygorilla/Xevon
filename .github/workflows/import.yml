@@ -26,8 +26,8 @@ jobs:
           mkdir -p xevon-site/assets
           cp /tmp/site/assets/og.jpg xevon-site/assets/og.jpg
           cp /tmp/site/assets/icon.jpg xevon-site/assets/icon.jpg
+          rm -f .github/workflows/keepalive.yml
           git rm -r --quiet .import
-          git rm --quiet .github/workflows/import.yml
           git add -A
           git -c user.name='Nappygorilla' -c user.email='166364846+Nappygorilla@users.noreply.github.com' commit -m 'Add Xevon Discord bots, backend and site'
           git push

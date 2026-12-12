@@ -1,6 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+require("./lib/env");
 const config = require("./lib/config");
 const db = require("./lib/db");
 const store = require("./lib/store");

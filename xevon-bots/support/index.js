@@ -1,4 +1,5 @@
 const { ActivityType, Client, Events, GatewayIntentBits, Status } = require("discord.js");
+require("../lib/env");
 const config = require("../lib/config");
 const db = require("../lib/db");
 const status = require("../lib/status");
@@ -8,7 +9,7 @@ const { loginErrorMessage } = require("../lib/helpers");
 
 if (!config.supportToken) {
   console.error(
-    "DISCORD_SUPPORT_TOKEN is missing. Save it in Settings > Project settings > Secrets.",
+    "DISCORD_SUPPORT_TOKEN is missing. Set it in the Render environment, or in xevon-bots/.env for a local run.",
   );
   status.writeBotStatus("support", { state: "not_configured" });
   process.exit(1);

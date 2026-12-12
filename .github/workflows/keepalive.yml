@@ -20,11 +20,12 @@ jobs:
       RENDER_URL: ${{ vars.RENDER_URL }}
     steps:
       - name: Build the URLs
+        id: urls
         run: |
           if [ -z "$RENDER_URL" ]; then
-            echo "RENDER_URL is not set."
-            echo "Add it in Settings > Secrets and variables > Actions > Variables."
-            exit 1
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::RENDER_URL is not set. Add it in Settings > Secrets and variables > Actions > Variables."
+            exit 0
           fi
           base="${RENDER_URL%/}"
           base="${base%/health}"
@@ -37,9 +38,11 @@ jobs:
           esac
           echo "RENDER_HEALTH_URL=$base/health" >> "$GITHUB_ENV"
           echo "RENDER_STATUS_URL=$base/api/status" >> "$GITHUB_ENV"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
           echo "Render base URL: $base"
 
       - name: Wake the service
+        if: steps.urls.outputs.ready == 'true'
         run: |
           echo "Ping $RENDER_HEALTH_URL"
           for attempt in 1 2 3; do
@@ -57,6 +60,7 @@ jobs:
           exit 1
 
       - name: Check both bots
+        if: steps.urls.outputs.ready == 'true'
         run: |
           echo "Check $RENDER_STATUS_URL"
           valid=0

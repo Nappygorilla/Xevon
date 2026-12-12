@@ -1,0 +1,13 @@
+{
+  "entrypoint": "worker.mjs",
+  "compatibilityDate": "2026-12-01",
+  "modules": [
+    {
+      "name": "worker.mjs",
+      "type": "esm",
+      "path": "xevon-deploy/worker.mjs"
+    }
+  ],
+  "assetsDirectory": "xevon-site",
+  "spa": false
+}

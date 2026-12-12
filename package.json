@@ -1,0 +1,9 @@
+{
+  "name": "xevon",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node tools/copy-site.mjs",
+    "check": "node --check xevon-deploy/worker.mjs"
+  }
+}

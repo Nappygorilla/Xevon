@@ -1,0 +1,7 @@
+name = "xevon"
+main = "xevon-deploy/worker.mjs"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "xevon-site"
+binding = "ASSETS"

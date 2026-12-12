@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+**/.env
+/freebuff-sites-build/
+/xevon-bot/
+/site-server.log
+/*.png
+/xevon-site/live-preview.png
+/xevon-bots/data/

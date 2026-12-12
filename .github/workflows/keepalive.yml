@@ -1,0 +1,103 @@
+name: Xevon keepalive and bot check
+
+on:
+  schedule:
+    # Every 10 minutes, not at the top of the hour. GitHub is busy at :00 and can delay or drop runs there.
+    - cron: "5,15,25,35,45,55 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RENDER_URL: ${{ vars.RENDER_URL }}
+    steps:
+      - name: Build the URLs
+        run: |
+          if [ -z "$RENDER_URL" ]; then
+            echo "RENDER_URL is not set."
+            echo "Add it in Settings > Secrets and variables > Actions > Variables."
+            exit 1
+          fi
+          base="${RENDER_URL%/}"
+          base="${base%/health}"
+          case "$base" in
+            http://*|https://*) ;;
+            *)
+              echo "RENDER_URL must start with https:// and point at the Render service."
+              exit 1
+              ;;
+          esac
+          echo "RENDER_HEALTH_URL=$base/health" >> "$GITHUB_ENV"
+          echo "RENDER_STATUS_URL=$base/api/status" >> "$GITHUB_ENV"
+          echo "Render base URL: $base"
+
+      - name: Wake the service
+        run: |
+          echo "Ping $RENDER_HEALTH_URL"
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 60 "$RENDER_HEALTH_URL" || true)
+            echo "Attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then
+              exit 0
+            fi
+            if [ "$attempt" != "3" ]; then
+              echo "Not awake yet. Try again in 30 seconds."
+              sleep 30
+            fi
+          done
+          echo "::error::The Render service did not answer /health. It may still be starting, or RENDER_URL is wrong."
+          exit 1
+
+      - name: Check both bots
+        run: |
+          echo "Check $RENDER_STATUS_URL"
+          valid=0
+          for attempt in $(seq 1 12); do
+            code=$(curl -sS -o /tmp/status.json -w "%{http_code}" --max-time 20 "$RENDER_STATUS_URL" || true)
+            if [ "$code" = "200" ] && jq -e '.bots' /tmp/status.json >/dev/null 2>&1; then
+              valid=1
+              support=$(jq -r '.bots.support.online // false' /tmp/status.json)
+              guard=$(jq -r '.bots.mod.online // false' /tmp/status.json)
+              echo "Attempt $attempt: support=$support guard=$guard"
+              if [ "$support" = "true" ] && [ "$guard" = "true" ]; then
+                {
+                  echo "### Both bots are online"
+                  echo ""
+                  echo "| Bot | Online | Tag | Members |"
+                  echo "| --- | --- | --- | --- |"
+                  jq -r '"| Support | \(.bots.support.online) | \(.bots.support.tag // "-") | \(.bots.support.members // "-") |", "| Guard | \(.bots.mod.online) | \(.bots.mod.tag // "-") | \(.bots.mod.members // "-") |"' /tmp/status.json
+                } >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            else
+              echo "Attempt $attempt: HTTP $code"
+              if [ "$attempt" = "1" ] && [ "$code" = "404" ]; then
+                echo "RENDER_URL must be the Render service URL, not the website URL."
+              fi
+            fi
+            if [ "$attempt" != "12" ]; then
+              sleep 20
+            fi
+          done
+          if [ "$valid" = "1" ]; then
+            echo "::error::A bot is offline. Open the Render log and the Actions log."
+            jq -r '.bots | to_entries[] | "\(.value.name): online=\(.value.online) running=\(.value.running) configured=\(.value.configured) restarts=\(.value.restarts) lastExit=\(.value.lastExit)"' /tmp/status.json || true
+            {
+              echo "### A bot is offline"
+              echo ""
+              echo "| Bot | Online | Running | Configured | Restarts |"
+              echo "| --- | --- | --- | --- | --- |"
+              jq -r '.bots | to_entries[] | "| \(.value.name) | \(.value.online) | \(.value.running) | \(.value.configured) | \(.value.restarts) |"' /tmp/status.json
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::/api/status did not return bot data. The service may still be starting, or RENDER_URL is wrong."
+          fi
+          exit 1

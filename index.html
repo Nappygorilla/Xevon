@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xevon — Roblox executor</title>
+    <meta name="description" content="Xevon is a Roblox executor with a one-time lifetime key and a script board. Free keys, Freedm and Discord are coming soon." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://xevon-ojt8dt.freebuff.site/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Xevon" />
+    <meta property="og:title" content="Xevon — Roblox executor" />
+    <meta property="og:description" content="A Roblox executor with a one-time lifetime key and a script board. Free keys, Freedm and Discord are coming soon." />
+    <meta property="og:url" content="https://xevon-ojt8dt.freebuff.site/" />
+    <meta property="og:image" content="https://xevon-ojt8dt.freebuff.site/assets/og.jpg?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Xevon — a Roblox executor, simple by design." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Xevon — Roblox executor" />
+    <meta name="twitter:description" content="A Roblox executor with a one-time lifetime key and a script board. Free keys, Freedm and Discord are coming soon." />
+    <meta name="twitter:image" content="https://xevon-ojt8dt.freebuff.site/assets/og.jpg?v=2" />
+    <link rel="icon" href="assets/icon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=16" />
+    <noscript>
+      <style>
+        @media (max-width: 860px) {
+          .nav-toggle { display: none; }
+          .nav-inner { height: auto; min-height: 64px; padding: 12px 0; flex-wrap: wrap; }
+          .nav-links { display: flex; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 16px; width: 100%; margin: 0; padding: 12px 0 0; background: none; border: 0; box-shadow: none; }
+          .nav-links .btn { width: auto; }
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="has-snow">
+    <canvas class="snow" data-snow aria-hidden="true"></canvas>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Xevon home">
+          <span class="brand-mark"><img src="assets/icon.jpg" alt="" width="28" height="28" /></span>
+          <span class="brand-name">XEVON</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="navLinks" aria-label="Main">
+          <a href="#top">Home</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <span class="nav-link is-soon" aria-disabled="true">Download <span class="soon-tag">Soon</span></span>
+          <a href="#community">Community</a>
+          <button class="btn btn-small nav-cta-mobile join-soon" type="button" data-join-soon><span>Join Freedm or Discord</span> <small>Coming soon</small></button>
+        </nav>
+        <button class="btn btn-small nav-cta join-soon" type="button" data-join-soon><span>Join Freedm or Discord</span> <small>Coming soon</small></button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <span class="release-pill is-soon">
+            <span class="dot" aria-hidden="true"></span> Freedm and Discord are coming soon
+          </span>
+          <h1>A Roblox <span class="mark">executor</span>,<br /><span class="rotator" id="rotator">simple</span> by design.</h1>
+          <p class="lede">
+            Xevon runs Lua scripts with a key system and a script board.
+            Freedm and Discord support are coming soon.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="buy.html">Get the lifetime key</a>
+            <button class="btn btn-ghost is-soon" type="button" disabled>Free keys coming soon</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bento wrap" id="features" aria-label="Xevon features">
+        <article class="card card-exec">
+          <div class="card-head">
+            <h2>Script execution</h2>
+            <p>One window for code, clients and output.</p>
+          </div>
+          <div class="app" role="img" aria-label="Concept preview of the Xevon app with a script editor and a client list">
+            <div class="app-bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="app-name">xevon</span>
+              <span class="app-tag">PREVIEW</span>
+            </div>
+            <div class="app-body">
+              <div class="app-editor">
+                <div class="tabs" aria-hidden="true">
+                  <span class="tab active">ui_demo.lua</span>
+                  <span class="tab">untitled</span>
+                </div>
+                <pre class="code" aria-hidden="true"><code><span class="c">-- draw a small tag</span>
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local label = Instance.new("TextLabel")
+label.Text = "Xevon loaded"
+label.Size = UDim2.fromOffset(220, 40)
+label.Parent = gui</code></pre>
+                <div class="app-actions" aria-hidden="true">
+                  <span class="app-btn">Attach</span>
+                  <span class="app-btn primary">Execute</span>
+                  <span class="app-btn">Clear</span>
+                  <span class="app-status"><i></i> Not attached</span>
+                </div>
+              </div>
+              <aside class="app-side" aria-hidden="true">
+                <p class="side-title">Active clients <span>2</span></p>
+                <div class="client"><i></i><span>Player_01</span><em>Ready</em></div>
+                <div class="client"><i></i><span>Player_02</span><em>Ready</em></div>
+                <p class="side-title">Scripts</p>
+                <div class="script-row"><span>ui_demo.lua</span><em>Open</em></div>
+                <div class="script-row"><span>welcome.lua</span><em>Open</em></div>
+              </aside>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-speed">
+          <div class="card-head">
+            <h2>Built for speed</h2>
+            <p>Short steps. Clear controls.</p>
+          </div>
+          <ul class="stat-list">
+            <li>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/></svg>
+              </span>
+              <div><strong>Attach</strong><span>One click</span></div>
+              <em>Ready</em>
+            </li>
+            <li>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h13" stroke-linecap="round"/></svg>
+              </span>
+              <div><strong>Editor</strong><span>Tabs and clear</span></div>
+              <em>Clean</em>
+            </li>
+            <li>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M9 9h6M9 13h6M9 17h4" stroke-linecap="round"/></svg>
+              </span>
+              <div><strong>Scripts</strong><span>Board built in</span></div>
+              <em>Open</em>
+            </li>
+            <li>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div><strong>Support</strong><span>Freedm and Discord</span></div>
+              <em>Soon</em>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card card-server">
+          <div class="card-head">
+            <h2>Official server <span class="soon-tag">Soon</span></h2>
+            <p>News, keys and scripts will come from one place.</p>
+          </div>
+          <ul class="channel-list">
+            <li>
+              <span class="hash" aria-hidden="true">#</span>
+              <div><strong>announcements</strong><span>Release news</span></div>
+              <em>Official</em>
+            </li>
+            <li>
+              <span class="hash" aria-hidden="true">#</span>
+              <div><strong>changelog</strong><span>Update notes</span></div>
+              <em>Official</em>
+            </li>
+            <li>
+              <span class="hash" aria-hidden="true">#</span>
+              <div><strong>status</strong><span>Service status</span></div>
+              <em>Official</em>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card card-community" id="community">
+          <div class="card-head">
+            <h2>Communities</h2>
+            <p>Freedm and Discord are coming soon. No invite is open yet.</p>
+          </div>
+          <div class="community-actions">
+            <button class="btn join-soon" type="button" data-join-soon><span>Join Freedm or Discord</span> <small>Coming soon</small></button>
+          </div>
+          <div class="arc" aria-hidden="true"></div>
+        </article>
+      </section>
+
+      <section class="pricing-band" id="pricing" aria-labelledby="pricing-title">
+        <div class="pricing wrap">
+        <div class="pricing-head">
+          <p class="eyebrow">Keys</p>
+          <h2 id="pricing-title">Free to try. <span class="mark">Lifetime</span> to keep.</h2>
+          <p class="sub">Free keys are coming soon. Pay once for the lifetime key.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <span class="plan-badge">Coming soon</span>
+            <h3>Free key</h3>
+            <p class="plan-price"><span>$0</span></p>
+            <p class="plan-note">For trying Xevon when Freedm opens.</p>
+            <ul class="plan-list">
+              <li>All executor features</li>
+              <li>Script board access</li>
+              <li>Help in the official server</li>
+              <li>Time-limited access</li>
+            </ul>
+            <button class="btn btn-ghost plan-cta is-soon" type="button" disabled>Free key coming soon</button>
+          </article>
+
+          <article class="plan plan-lifetime">
+            <span class="plan-badge">One payment</span>
+            <h3>Lifetime key</h3>
+            <p class="plan-price"><span data-price-value>$14.99</span> <em>once</em></p>
+            <p class="plan-note">Keep Xevon. No renewals.</p>
+            <ul class="plan-list">
+              <li>Every Xevon feature</li>
+              <li>Your key does not expire</li>
+              <li>All future updates</li>
+              <li>Community support</li>
+            </ul>
+            <a class="btn plan-cta" href="buy.html">Buy lifetime key</a>
+            <p class="plan-fine">Pre-release: your key arrives with the first public build. One key per person.</p>
+          </article>
+        </div>
+
+        <div class="faq" aria-label="Lifetime key questions">
+          <details>
+            <summary>How do I get the lifetime key?</summary>
+            <p>Click Buy lifetime key. Pay one time on the checkout page. Your key arrives by email when the first public build is ready.</p>
+          </details>
+          <details>
+            <summary>What does lifetime mean?</summary>
+            <p>You pay once. The key keeps working and you get every new Xevon build. No monthly fee.</p>
+          </details>
+          <details>
+            <summary>Can I share my key?</summary>
+            <p>No. One key per person. Shared or resold keys stop working.</p>
+          </details>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p class="footer-big">Scripting made simple.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="buy.html">Buy lifetime</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <span class="footer-soon is-soon" aria-disabled="true">Download <span class="soon-tag">Soon</span></span>
+          <a href="#community">Community</a>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>© 2026 Xevon. Not affiliated with Roblox Corporation.</p>
+        <p>Official Xevon site</p>
+      </div>
+    </footer>
+
+    <script src="snow.js?v=2" defer></script>
+    <script src="script.js?v=7"></script>
+  </body>
+</html>

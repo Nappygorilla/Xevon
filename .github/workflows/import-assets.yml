@@ -1,0 +1,37 @@
+name: Import site images
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-assets.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch images
+        run: |
+          if [ -f assets/icon.jpg ] && [ -f assets/og.jpg ]; then
+            echo "Images already exist."
+            exit 0
+          fi
+          mkdir -p assets
+          curl -fsSL --retry 3 -A "Mozilla/5.0" "https://tmpfiles.org/dl/1797043259.25a7fab7d4004baf/wSAZOwzIrRvx/icon.jpg" -o assets/icon.jpg
+          curl -fsSL --retry 3 -A "Mozilla/5.0" "https://tmpfiles.org/dl/1797043363.6b5f23ff1d91c15f/wdAeOhzgrZbu/og.jpg" -o assets/og.jpg
+          echo "409b9c09a677f8fe9236f8c91ebbf4be4a08763ee9a34a5c17bbee496f27388c  assets/icon.jpg" | sha256sum -c -
+          echo "fa417e3c1172b34c840a9e382247af33a7c46ce9c39e1e602ba37088f60b0637  assets/og.jpg" | sha256sum -c -
+      - name: Commit images
+        run: |
+          if git diff --quiet -- assets; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git commit -m "Add site images"
+          git push origin HEAD:site

@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Get the files
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Prepare Pages
         uses: actions/configure-pages@v5

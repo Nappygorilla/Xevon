@@ -4,7 +4,7 @@ One Render web service runs both Discord bots, restarts them if they exit, serve
 
 - **Xevon Support** — tickets, transcripts and keys.
 - **Xevon Guard** — verification, moderation, updates and the website link.
-- **Backend** — `/health`, `/api/status`, `/api/updates`, `/api/keys/check`, `/api/site` and `/`.
+- **Backend** — `/health`, `/api/status`, `/api/updates`, `/api/keys/check`, `/api/keys/free`, `/api/site` and `/`.
 
 The bots and backend can run separately or together. `npm start` starts the backend and both bots. `npm run start:support` and `npm run start:mod` start one bot alone.
 
@@ -16,7 +16,7 @@ On Render, use MongoDB Atlas. Without `MONGODB_URI`, the store uses local JSON f
 
 - Starts Xevon Support and Xevon Guard as child processes and restarts a bot that exits.
 - Serves a live status page at `/` with bot state, storage, tickets, keys and updates.
-- Serves the website API with public read-only endpoints.
+- Serves the website API. All endpoints are read-only except `POST /api/keys/free`.
 - Keeps a status heartbeat from each bot. The API marks a bot online only when the process is running and the heartbeat is fresh.
 - Saves `/update` and `/status` posts so the website can show them.
 - Checks keys without redeeming them. Redeeming stays in Discord with `/redeem`.
@@ -120,6 +120,18 @@ When staff run `/update` in Discord, the backend saves the post. `/status` saves
 
 The site in `xevon-site/` has a live status band. Set `window.XEVON_API_URL` in `xevon-site/index.html` to the Render URL. The band stays hidden while the value is empty.
 
+### 6. Free keys with Work.ink
+
+The website can give one free key after a Work.ink step.
+
+1. Create a link in the [Work.ink dashboard](https://dashboard.work.ink/).
+2. Set the link destination to `https://nappygorilla.github.io/Xevon/free.html?token={TOKEN}`.
+3. Copy the short Work.ink link into `xevon-site/key-config.js` as `workInkUrl`.
+4. Set `apiUrl` in the same file to the Render URL, for example `https://xevon-backend.onrender.com`.
+5. Open `https://nappygorilla.github.io/Xevon/free.html` and test one step.
+
+The backend calls `https://work.ink/_api/v2/token/isValid/<token>?deleteToken=1`. A token works once. One IP address can make 5 free keys an hour. Set `WORKINK_API` only to change the check address. The key is a normal key: redeem it with `/redeem` in Discord.
+
 ### API
 
 | Route | What it returns |
@@ -129,6 +141,7 @@ The site in `xevon-site/` has a live status band. Set `window.XEVON_API_URL` in 
 | `GET /api/updates?limit=5&type=update` | Latest update posts |
 | `GET /api/keys/check?key=XEVON-...` | `valid`, `redeemed` and prefix only |
 | `GET /api/site` | Site link, Discord invite, latest update and latest status |
+| `POST /api/keys/free` | Body `{ "token": "..." }`. Checks a Work.ink token once and returns a new key |
 
 ### Local backend test
 
@@ -249,7 +262,7 @@ Staff-only commands check the `Staff` or `Dev` role on the member. A member who 
 
 - `data/` is the local JSON fallback: `keys.json`, `tickets.json`, `warnings.json`, `updates.json` and `bot-status-*.json`.
 - On Render with `MONGODB_URI`, MongoDB Atlas stores keys, tickets, warnings and updates. Bot status files stay local because they are only for the live process.
-- The API is read-only. It never returns a full key, a key hash, a ticket transcript, a moderator ID or a raw database error.
+- The API is read-mostly. `POST /api/keys/free` writes one key after Work.ink confirms a completed step, and returns that new key once. It never returns a key hash, a ticket transcript, a moderator ID or a raw database error.
 - Tokens and `MONGODB_URI` belong in the Render environment or Freebuff project secrets. Never commit them.
 
 ## Files

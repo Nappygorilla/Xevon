@@ -6,6 +6,9 @@ const MOD_TOKEN = process.env.DISCORD_MOD_TOKEN || "";
 const SITE_URL = (process.env.SITE_URL || "https://nappygorilla.github.io/Xevon")
   .trim()
   .replace(/\/+$/, "");
+const WORKINK_API = (process.env.WORKINK_API || "https://work.ink/_api/v2/token/isValid")
+  .trim()
+  .replace(/\/+$/, "");
 const DISCORD_INVITE = process.env.DISCORD_INVITE || "https://discord.gg/8b6CGX7jbp";
 const MONGODB_URI = (process.env.MONGODB_URI || "").trim();
 const MONGODB_DB = process.env.MONGODB_DB || "xevon";
@@ -51,6 +54,7 @@ module.exports = {
   supportToken: SUPPORT_TOKEN,
   modToken: MOD_TOKEN,
   siteUrl: SITE_URL,
+  workInkApi: WORKINK_API,
   discordInvite: DISCORD_INVITE,
   mongodbUri: MONGODB_URI,
   mongodbDb: MONGODB_DB,

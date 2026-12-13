@@ -29,6 +29,10 @@ const {
 } = require("../lib/helpers");
 const { successEmbed, errorEmbed, infoEmbed } = require("../lib/embeds");
 
+function creatorLabel(id) {
+  return /^\d{15,25}$/.test(String(id || "")) ? "<@" + id + ">" : String(id || "—");
+}
+
 function ticketPanel() {
   const embed = infoEmbed(
     "Need help with Xevon? Open a private ticket. A staff member will reply as soon as possible.\n\nDo not share your password, token, or 2FA code.",
@@ -386,7 +390,7 @@ async function handleKeyCommand(interaction) {
     return replyEphemeral(interaction, {
       embeds: [
         infoEmbed(
-          `Prefix: \`${record.prefix}\`\nStatus: ${status}\nCreated by: <@${record.createdBy}>\nNote: ${record.note || "—"}`,
+          `Prefix: \`${record.prefix}\`\nStatus: ${status}\nCreated by: ${creatorLabel(record.createdBy)}\nNote: ${record.note || "—"}`,
           "Key check",
         ),
       ],
@@ -398,7 +402,7 @@ async function handleKeyCommand(interaction) {
       (record) =>
         `\`${record.prefix}…\` — ${
           record.redeemedBy ? `used by <@${record.redeemedBy}>` : "unused"
-        } — <@${record.createdBy}>`,
+        } — ${creatorLabel(record.createdBy)}`,
     );
     return replyEphemeral(interaction, {
       embeds: [infoEmbed(lines.join("\n") || "No keys yet.", "Recent keys")],

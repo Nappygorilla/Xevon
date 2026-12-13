@@ -10,10 +10,15 @@ jobs:
   patch:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
-        uses: actions/checkout@v4
+      - name: Clone main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth=1 --branch main \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
 
       - name: Apply the preview files
+        working-directory: site
         run: |
           set -e
           base64 -d > "$RUNNER_TEMP/preview.patch.gz" <<'PREVIEW_PATCH'

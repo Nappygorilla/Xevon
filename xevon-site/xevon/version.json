@@ -1,0 +1,6 @@
+{
+  "version": "<VERSION>",
+  "url": "https://opiumyyy.github.io/Xevon/xevon/Xevon-<VERSION>.zip",
+  "sha256": "<SHA256>",
+  "notes": "Replace this template with the version.json from your release build."
+}

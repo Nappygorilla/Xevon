@@ -1,0 +1,35 @@
+name: Point the site at GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Replace the site URL
+        run: |
+          sed -i 's#https://xevon-ojt8dt.freebuff.site#https://nappygorilla.github.io/Xevon#g' \
+            xevon-site/index.html \
+            xevon-site/buy.html \
+            xevon-bots/README.md \
+            xevon-bots/lib/config.js \
+            render.yaml
+          sed -i 's#href="/"#href="/Xevon/"#g' xevon-site/404.html
+
+      - name: Commit the change
+        run: |
+          git config user.name "Xevon site bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git commit -m "Point the site at GitHub Pages"
+          git push

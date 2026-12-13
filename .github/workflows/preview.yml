@@ -1,0 +1,83 @@
+name: Apply the app preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Apply the preview files
+        run: |
+          set -e
+          base64 -d > "$RUNNER_TEMP/preview.patch.gz" <<'PREVIEW_PATCH'
+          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
+          PREVIEW_PATCH
+          echo "00f09b388be62c6f7b8ba4b87e45b4123e86fd629058989d6ab6fd3805645aaf  $RUNNER_TEMP/preview.patch.gz" | sha256sum -c -
+          gzip -d "$RUNNER_TEMP/preview.patch.gz"
+          git apply "$RUNNER_TEMP/preview.patch"
+          git config user.name "Xevon"
+          git config user.email "xevon@users.noreply.github.com"
+          git add xevon-site/index.html xevon-site/styles.css
+          git rm -q .github/workflows/preview.yml
+          git commit -m "Match the app preview to the real executor"
+          git push origin HEAD:main

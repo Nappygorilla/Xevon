@@ -10,11 +10,13 @@ jobs:
   fix:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Get the files
+        run: |
+          git clone --depth=1 --branch main \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" repo
 
       - name: Replace the site URL
+        working-directory: repo
         run: |
           sed -i 's#https://xevon-ojt8dt.freebuff.site#https://nappygorilla.github.io/Xevon#g' \
             xevon-site/index.html \
@@ -25,6 +27,7 @@ jobs:
           sed -i 's#href="/"#href="/Xevon/"#g' xevon-site/404.html
 
       - name: Commit the change
+        working-directory: repo
         run: |
           git config user.name "Xevon site bot"
           git config user.email "actions@users.noreply.github.com"

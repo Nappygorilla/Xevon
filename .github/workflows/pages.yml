@@ -25,9 +25,9 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Get the files
-        uses: actions/checkout@v4
-        with:
-          ref: main
+        run: |
+          git clone --depth=1 --branch main \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
 
       - name: Prepare Pages
         uses: actions/configure-pages@v5
@@ -37,7 +37,7 @@ jobs:
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: xevon-site
+          path: site/xevon-site
 
       - name: Deploy the site
         id: deploy

@@ -1,6 +1,6 @@
-# GitHub Pages does not read this file.
-# Use it on a static host that supports _headers, such as Netlify.
-# The Xevon site is on GitHub Pages, so GitHub manages its headers.
+# This file is outside the published site.
+# Copy it to the site root only on a static host that reads _headers.
+# GitHub Pages does not read this file and controls its own headers.
 
 /xevon/version.json
   Content-Type: application/json

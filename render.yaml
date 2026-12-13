@@ -17,7 +17,7 @@ services:
       - key: GUILD_ID
         value: "1580995128628088832"
       - key: SITE_URL
-        value: "https://nappygorilla.github.io/Xevon"
+        value: "https://opiumyyy.github.io/Xevon"
       - key: DISCORD_INVITE
         value: "https://discord.gg/8b6CGX7jbp"
       - key: MONGODB_DB

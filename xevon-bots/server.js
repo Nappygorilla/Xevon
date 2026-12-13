@@ -5,8 +5,7 @@ require("./lib/env");
 const config = require("./lib/config");
 const db = require("./lib/db");
 const store = require("./lib/store");
-const { generateKey, hashKey, makeKeyRecord } = require("./lib/keys");
-const { cleanToken, TOKEN_PATTERN, verifyToken } = require("./lib/workink");
+const { hashKey } = require("./lib/keys");
 const { startBots, stopBots, getBotStatus } = require("./lib/botRunner");
 
 const pkg = require("./package.json");
@@ -14,56 +13,6 @@ const startedAt = new Date();
 const page = fs.readFileSync(path.join(__dirname, "public", "index.html"), "utf8");
 let server = null;
 let botsStarted = false;
-
-const freeKeyState = { inFlight: new Set(), used: new Set(), byIp: new Map() };
-const FREE_KEY_WINDOW_MS = 60 * 60 * 1000;
-const FREE_KEY_PER_IP = 5;
-
-function clientIp(req) {
-  const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  return forwarded || req.socket.remoteAddress || "unknown";
-}
-
-function allowFreeKey(ip) {
-  const now = Date.now();
-  const entry = freeKeyState.byIp.get(ip);
-  if (!entry || now - entry.start >= FREE_KEY_WINDOW_MS) {
-    freeKeyState.byIp.set(ip, { start: now, count: 1 });
-    return true;
-  }
-  if (entry.count >= FREE_KEY_PER_IP) return false;
-  entry.count += 1;
-  return true;
-}
-
-function readJsonBody(req, limit = 4096) {
-  return new Promise((resolve, reject) => {
-    const declared = Number(req.headers["content-length"] || 0);
-    if (declared > limit) {
-      reject(Object.assign(new Error("Body too large"), { statusCode: 413 }));
-      return;
-    }
-    let body = "";
-    let failed = false;
-    req.on("data", (chunk) => {
-      if (failed) return;
-      body += chunk;
-      if (body.length > limit) {
-        failed = true;
-        reject(Object.assign(new Error("Body too large"), { statusCode: 413 }));
-      }
-    });
-    req.on("end", () => {
-      if (failed) return;
-      try {
-        resolve(body ? JSON.parse(body) : {});
-      } catch {
-        reject(Object.assign(new Error("Invalid JSON"), { statusCode: 400 }));
-      }
-    });
-    req.on("error", reject);
-  });
-}
 
 function json(res, statusCode, data) {
   const body = JSON.stringify(data);
@@ -151,58 +100,11 @@ async function route(req, res) {
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Max-Age": "86400",
     });
     res.end();
-    return;
-  }
-
-  if (url.pathname === "/api/keys/free") {
-    if (req.method !== "POST") {
-      json(res, 405, { ok: false, error: "Use POST." });
-      return;
-    }
-    let body;
-    try {
-      body = await readJsonBody(req);
-    } catch (error) {
-      json(res, error.statusCode || 400, { ok: false, error: "Send a JSON body with a token." });
-      return;
-    }
-    const token = cleanToken(body.token);
-    if (!TOKEN_PATTERN.test(token)) {
-      json(res, 400, { ok: false, error: "The step token is missing or wrong." });
-      return;
-    }
-    if (freeKeyState.inFlight.has(token) || freeKeyState.used.has(token)) {
-      json(res, 409, { ok: false, error: "This step was already used. Start again." });
-      return;
-    }
-    if (!allowFreeKey(clientIp(req))) {
-      json(res, 429, { ok: false, error: "Too many keys. Try again in an hour." });
-      return;
-    }
-    freeKeyState.inFlight.add(token);
-    try {
-      const check = await verifyToken(token);
-      if (!check.valid) {
-        json(res, 400, { ok: false, error: "The step is not complete. Start again." });
-        return;
-      }
-      const key = generateKey(config.keyPrefix);
-      const record = makeKeyRecord(key, { createdBy: "work.ink", note: "Free key via Work.ink" });
-      await store.addKey(record);
-      freeKeyState.used.add(token);
-      if (freeKeyState.used.size > 5000) freeKeyState.used.clear();
-      json(res, 200, { ok: true, key, prefix: record.prefix });
-    } catch (error) {
-      console.error("Free key failed:", error.message);
-      json(res, 500, { ok: false, error: "The key could not be made. Try again." });
-    } finally {
-      freeKeyState.inFlight.delete(token);
-    }
     return;
   }
 

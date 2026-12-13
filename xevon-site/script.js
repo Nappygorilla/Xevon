@@ -44,30 +44,4 @@ if (rotator && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }, 2600);
 }
 
-const joinButtons = document.querySelectorAll("[data-join-soon]");
-let joinTimer;
-let joinHideTimer;
 
-const showJoinNotice = () => {
-  closeMenu();
-  let toast = document.getElementById("joinToast");
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.id = "joinToast";
-    toast.className = "join-toast";
-    toast.setAttribute("role", "status");
-    toast.setAttribute("aria-live", "polite");
-    document.body.appendChild(toast);
-  }
-  toast.textContent = "Freedm and Discord are coming soon. No invite is open yet.";
-  toast.hidden = false;
-  requestAnimationFrame(() => toast.classList.add("is-visible"));
-  clearTimeout(joinTimer);
-  clearTimeout(joinHideTimer);
-  joinTimer = window.setTimeout(() => {
-    toast.classList.remove("is-visible");
-    joinHideTimer = window.setTimeout(() => { toast.hidden = true; }, 220);
-  }, 4500);
-};
-
-joinButtons.forEach((button) => button.addEventListener("click", showJoinNotice));

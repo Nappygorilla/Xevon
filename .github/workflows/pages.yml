@@ -1,0 +1,46 @@
+name: Publish the Xevon site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "xevon-site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Get the files
+        run: |
+          git clone --depth=1 --branch main \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+
+      - name: Prepare Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/xevon-site
+
+      - name: Deploy the site
+        id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000

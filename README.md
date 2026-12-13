@@ -1,29 +1,21 @@
 # Xevon
 
-Xevon is a Roblox executor with a one-time lifetime key. This repository holds the Xevon website: a static, black and yellow site with a lifetime-key page.
+Xevon website, Discord bots and backend for the Xevon Discord server.
 
-## Pages
+- **Xevon Support** — tickets, transcripts and keys.
+- **Xevon Guard** — verification, moderation, updates and the website link.
+- **Backend** — `/health`, `/api/status`, `/api/updates`, key checks and a live status page.
 
-- `index.html` - home, features, pricing and FAQ
-- `buy.html` - lifetime key order page
-- `404.html` - not-found page
+The full setup guide is in [xevon-bots/README.md](xevon-bots/README.md). The Render blueprint is [render.yaml](render.yaml).
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
-
-```sh
-python3 -m http.server 3000
+```bash
+cd xevon-bots
+npm install
+cp .env.example .env
+# put the two bot tokens and MONGODB_URI in .env
+npm start
 ```
 
-Then open http://localhost:3000. No build step is needed. The site uses plain HTML, CSS and JavaScript.
-
-## Checkout
-
-`buy-config.js` holds the SellAuth shop settings. The pay button stays off until `productId` is set.
-
-## Notes
-
-- Price: $14.99, one payment.
-- Freedm and Discord links are closed until the communities open.
-- The site is not affiliated with Roblox Corporation.
+The service reads `.env` on start. On Render, set the same names in the service environment.

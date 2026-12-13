@@ -1,0 +1,21 @@
+{
+  "name": "xevon-bots",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Xevon support, moderation and website backend for the official Discord server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:support": "node support/index.js",
+    "start:mod": "node mod/index.js",
+    "ping": "node scripts/ping.js",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "mongodb": "^6.12.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

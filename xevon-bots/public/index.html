@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xevon backend</title>
+  <meta name="description" content="Live status and website backend for Xevon." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b14;
+      --panel: #0d1422;
+      --panel-2: #111a2c;
+      --line: #1e2a44;
+      --text: #e8eefc;
+      --muted: #8ea0bd;
+      --gold: #facc15;
+      --mint: #34d399;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(700px 350px at 15% -10%, rgba(250, 204, 21, 0.16), transparent 70%),
+        radial-gradient(700px 350px at 90% 0%, rgba(52, 211, 153, 0.12), transparent 70%),
+        var(--bg);
+      color: var(--text);
+    }
+    .wrap { width: min(1080px, 92vw); margin: 0 auto; padding: 40px 0 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(145deg, #facc15, #eab308); color: #1a1400; font-weight: 900; font-size: 18px;
+      box-shadow: 0 10px 30px rgba(250, 204, 21, 0.25);
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      color: var(--text); text-decoration: none; border: 1px solid var(--line); background: var(--panel);
+      padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .hero {
+      margin-top: 34px; padding: 26px; border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(160deg, rgba(250, 204, 21, 0.08), rgba(17, 26, 44, 0.94));
+    }
+    .hero h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; }
+    .hero p { margin: 0; color: var(--muted); max-width: 680px; line-height: 1.6; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 20px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card h3 { margin: 0; font-size: 15px; color: var(--muted); font-weight: 600; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .pill.online { color: #0a1f16; background: var(--mint); }
+    .pill.offline { color: #2a0d0d; background: var(--red); }
+    .pill.pending { color: #241a00; background: var(--gold); }
+    .name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .tag { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .fact { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .fact span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .fact strong { display: block; margin-top: 4px; font-size: 15px; }
+    .wide { grid-column: 1 / -1; }
+    .rows { display: grid; gap: 10px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; font-size: 13px; }
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .row span { color: var(--muted); }
+    .row strong { font-weight: 700; }
+    .updates { display: grid; gap: 12px; }
+    .update { border: 1px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 14px; }
+    .update h4 { margin: 0 0 5px; font-size: 14px; }
+    .update p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; white-space: pre-line; }
+    .update a { color: var(--gold); font-size: 12px; }
+    .update time { display: block; color: var(--muted); font-size: 11px; margin-top: 8px; }
+    .api { display: grid; gap: 8px; font-size: 12px; }
+    .api code { color: var(--gold); background: #080d17; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; display: block; overflow-wrap: anywhere; }
+    .empty { color: var(--muted); font-size: 13px; }
+    footer { margin-top: 26px; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .hero h2 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">XS</div>
+        <div>
+          <h1>Xevon backend</h1>
+          <p class="sub">Bots, website data and keepalive</p>
+        </div>
+      </div>
+      <nav class="links">
+        <a class="btn" id="site-link" href="#" target="_blank" rel="noreferrer">Website</a>
+        <a class="btn" id="discord-link" href="#" target="_blank" rel="noreferrer">Discord</a>
+        <a class="btn" href="/health">/health</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>One backend. Two bots. Always reachable.</h2>
+      <p>This service runs the Xevon Support and Xevon Guard bots, stores keys, tickets, warnings and website updates, and serves the public API. The <code>/health</code> route is the keepalive endpoint.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card" id="support-card">
+        <div class="card-head"><h3>Xevon Support</h3><span class="pill pending">Loading</span></div>
+        <div class="name">Support</div>
+        <div class="tag">Tickets, transcripts and keys</div>
+        <div class="facts">
+          <div class="fact"><span>Members</span><strong id="support-members">—</strong></div>
+          <div class="fact"><span>Restarts</span><strong id="support-restarts">—</strong></div>
+          <div class="fact"><span>Heartbeat</span><strong id="support-heartbeat">—</strong></div>
+        </div>
+      </div>
+
+      <div class="card" id="mod-card">
+        <div class="card-head"><h3>Xevon Guard</h3><span class="pill pending">Loading</span></div>
+        <div class="name">Guard</div>
+        <div class="tag">Verification, moderation and updates</div>
+        <div class="facts">
+          <div class="fact"><span>Members</span><strong id="mod-members">—</strong></div>
+          <div class="fact"><span>Restarts</span><strong id="mod-restarts">—</strong></div>
+          <div class="fact"><span>Heartbeat</span><strong id="mod-heartbeat">—</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Website data</h3><span class="pill pending" id="store-pill">Loading</span></div>
+        <div class="rows">
+          <div class="row"><span>Open tickets</span><strong id="stat-tickets">—</strong></div>
+          <div class="row"><span>Keys unused / total</span><strong id="stat-keys">—</strong></div>
+          <div class="row"><span>Updates</span><strong id="stat-updates">—</strong></div>
+          <div class="row"><span>Storage</span><strong id="stat-storage">—</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Keepalive</h3><span class="pill pending" id="health-pill">Loading</span></div>
+        <div class="rows">
+          <div class="row"><span>Uptime</span><strong id="stat-uptime">—</strong></div>
+          <div class="row"><span>Started</span><strong id="stat-started">—</strong></div>
+          <div class="row"><span>Health route</span><strong><a href="/health" style="color: var(--gold);">/health</a></strong></div>
+          <div class="row"><span>Check every</span><strong>10 minutes</strong></div>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <div class="card-head"><h3>Latest updates</h3><span class="pill pending" id="update-pill">Loading</span></div>
+        <div class="updates" id="updates"><p class="empty">Loading updates...</p></div>
+      </div>
+
+      <div class="card wide">
+        <div class="card-head"><h3>API</h3><span class="pill online">Public</span></div>
+        <div class="api">
+          <code>GET /health — short keepalive and bot state</code>
+          <code>GET /api/status — full status, counts and storage</code>
+          <code>GET /api/updates?limit=5&amp;type=update — latest posts</code>
+          <code>GET /api/keys/check?key=XEVON-XXXX-XXXX-XXXX — check a key</code>
+          <code>GET /api/site — site link, latest update and latest service status</code>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Xevon backend · health and website API</span>
+      <span id="clock">—</span>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const timeAgo = (value) => {
+      if (!value) return "—";
+      const seconds = Math.max(0, Math.round((Date.now() - new Date(value).getTime()) / 1000));
+      if (seconds < 60) return seconds + "s ago";
+      const minutes = Math.round(seconds / 60);
+      if (minutes < 60) return minutes + "m ago";
+      return Math.round(minutes / 60) + "h ago";
+    };
+    const formatUptime = (seconds) => {
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      if (hours > 0) return hours + "h " + minutes + "m";
+      return minutes + "m";
+    };
+    const setPill = (element, online, label) => {
+      element.className = "pill " + (online ? "online" : "offline");
+      element.textContent = label;
+    };
+    const renderBot = (key, bot) => {
+      const card = $(key + "-card");
+      const pill = card.querySelector(".pill");
+      const online = Boolean(bot?.online);
+      setPill(pill, online, online ? "Online" : bot?.configured ? "Offline" : "Not set");
+      $(key + "-members").textContent = bot?.members ?? "—";
+      $(key + "-restarts").textContent = bot?.restarts ?? "—";
+      $(key + "-heartbeat").textContent = timeAgo(bot?.updatedAt);
+      const tag = card.querySelector(".tag");
+      tag.textContent = bot?.tag || (bot?.configured ? "Bot token set, waiting for login" : "Bot token is not set");
+    };
+    const renderUpdates = (updates) => {
+      const target = $("updates");
+      const pill = $("update-pill");
+      if (!updates?.length) {
+        target.innerHTML = '<p class="empty">No updates yet. Post one with /update in Discord.</p>';
+        setPill(pill, false, "Empty");
+        return;
+      }
+      setPill(pill, true, updates.length + " shown");
+      target.innerHTML = updates.map((update) => {
+        const title = escapeHtml(update.title || (update.type === "status" ? "Service status" : "Update"));
+        const body = escapeHtml(update.body || update.message || "");
+        const link = update.link ? '<a href="' + escapeHtml(update.link) + '" target="_blank" rel="noreferrer">Open link</a>' : "";
+        const when = update.createdAt ? new Date(update.createdAt).toLocaleString() : "";
+        return '<article class="update"><h4>' + title + '</h4><p>' + body + '</p>' + link + '<time>' + escapeHtml(when) + '</time></article>';
+      }).join("");
+    };
+    async function refresh() {
+      $("clock").textContent = new Date().toLocaleString();
+      try {
+        const health = await fetch("/health", { cache: "no-store" }).then((res) => res.json());
+        setPill($("health-pill"), health.status === "ok", health.status === "ok" ? "OK" : "Down");
+      } catch (error) {
+        setPill($("health-pill"), false, "Down");
+      }
+      try {
+        const data = await fetch("/api/status", { cache: "no-store" }).then((res) => res.json());
+        $("site-link").href = data.site || "#";
+        $("discord-link").href = data.discordInvite || "#";
+        renderBot("support", data.bots?.support);
+        renderBot("mod", data.bots?.mod);
+        $("stat-tickets").textContent = data.stats?.tickets?.open ?? "—";
+        $("stat-keys").textContent = (data.stats?.keys?.unused ?? "—") + " / " + (data.stats?.keys?.total ?? "—");
+        $("stat-updates").textContent = data.stats?.updates ?? "—";
+        const db = data.database || {};
+        const storage = db.store === "mongodb" ? (db.connected ? "MongoDB" : "MongoDB (not connected)") : "Local JSON";
+        $("stat-storage").textContent = storage;
+        setPill($("store-pill"), db.store === "mongodb" ? db.connected : true, storage);
+        $("stat-uptime").textContent = formatUptime(data.uptimeSeconds || 0);
+        $("stat-started").textContent = data.startedAt ? new Date(data.startedAt).toLocaleTimeString() : "—";
+      } catch (error) {
+        setPill($("health-pill"), false, "API error");
+      }
+      try {
+        const data = await fetch("/api/updates?limit=5", { cache: "no-store" }).then((res) => res.json());
+        renderUpdates(data.updates);
+      } catch (error) {
+        $("updates").innerHTML = '<p class="empty">Could not load updates.</p>';
+      }
+    }
+    refresh();
+    setInterval(refresh, 30000);
+  </script>
+</body>
+</html>

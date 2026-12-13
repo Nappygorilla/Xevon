@@ -292,6 +292,9 @@ function json(res, statusCode, data) {''', '''function json(res, statusCode, dat
           git add -A
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -m "Move the site to opiumyyy and use the Work.ink token flow"
+          git remote add upstream https://github.com/opiumyyy/Xevon.git
+          git fetch upstream main
+          git merge -s ours upstream/main -m "Sync the upstream history"
           git push origin main
 
       - name: Remove this workflow

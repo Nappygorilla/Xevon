@@ -1,0 +1,31 @@
+name: Fix the site base and the setup note
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        run: |
+          git clone --depth=1 --branch main \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" repo
+
+      - name: Apply the edits
+        working-directory: repo
+        run: |
+          sed -i 's#<meta name="viewport" content="width=device-width, initial-scale=1" />#<meta name="viewport" content="width=device-width, initial-scale=1" />\n    <base href="/Xevon/" />#' xevon-site/404.html
+          sed -i 's#Render asks for the two bot tokens and `MONGODB_URI` when you apply it\.#Render asks for the two bot tokens when you apply it. Add `MONGODB_URI` later in the Environment tab.#' xevon-bots/README.md
+          git config user.name "Xevon site bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git commit -m "Fix the site base and the Render note"
+          git push

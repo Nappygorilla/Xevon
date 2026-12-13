@@ -1,0 +1,14 @@
+# This file is outside the published site.
+# Copy it to the site root only on a static host that reads _headers.
+# GitHub Pages does not read this file and controls its own headers.
+
+/xevon/version.json
+  Content-Type: application/json
+  Cache-Control: no-store
+
+/xevon/Xevon-*.zip
+  Content-Type: application/zip
+  Cache-Control: public, max-age=31536000, immutable
+
+/xevon/XevonSetup.exe
+  Content-Type: application/octet-stream

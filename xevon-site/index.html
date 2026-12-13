@@ -53,7 +53,7 @@
           <a href="#top">Home</a>
           <a href="#features">Features</a>
           <a href="#pricing">Pricing</a>
-          <span class="nav-link is-soon" aria-disabled="true">Download <span class="soon-tag">Soon</span></span>
+          <a href="download/">Download</a>
           <a href="#community">Community</a>
           <a class="btn btn-small nav-cta-mobile" href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Join the Discord</a>
         </nav>
@@ -86,42 +86,86 @@
             <h2>Script execution</h2>
             <p>One window for code, clients and output.</p>
           </div>
-          <div class="app" role="img" aria-label="Concept preview of the Xevon app with a script editor and a client list">
-            <div class="app-bar">
-              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="app-name">xevon</span>
-              <span class="app-tag">PREVIEW</span>
+          <div class="app" role="img" aria-label="Preview of the Xevon executor: menu bar, script editor, Explorer panel and output console">
+            <div class="xp-menubar" aria-hidden="true">
+              <span class="xp-brand"><span class="xp-brandbar"></span>Xevon</span>
+              <span class="xp-menu">
+                <span>File</span>
+                <span>Edit</span>
+                <span>View</span>
+                <span>Execute</span>
+                <span>Tools</span>
+                <span>Help</span>
+              </span>
+              <span class="xp-window"><span>—</span><span>□</span><span>×</span></span>
             </div>
-            <div class="app-body">
-              <div class="app-editor">
-                <div class="tabs" aria-hidden="true">
-                  <span class="tab active">ui_demo.lua</span>
-                  <span class="tab">untitled</span>
+            <div class="xp-main" aria-hidden="true">
+              <div class="xp-work">
+                <div class="xp-tabbar">
+                  <span class="xp-tab">Tab 1 <span class="xp-tab-x">×</span></span>
+                  <span class="xp-plus">+</span>
+                  <span class="xp-tab-actions">
+                    <span class="xp-exec">Execute</span>
+                    <span class="xp-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 2h7l3 3v9H3z"/><path d="M5 2v4h5V2M5 10h6v4H5z"/></svg></span>
+                    <span class="xp-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="3" width="7" height="11" rx="1"/><path d="M7 3V2h3v1"/></svg></span>
+                  </span>
                 </div>
-                <pre class="code" aria-hidden="true"><code><span class="c">-- draw a small tag</span>
-local player = game.Players.LocalPlayer
-local gui = Instance.new("ScreenGui")
-gui.Parent = player:WaitForChild("PlayerGui")
-
-local label = Instance.new("TextLabel")
-label.Text = "Xevon loaded"
-label.Size = UDim2.fromOffset(220, 40)
-label.Parent = gui</code></pre>
-                <div class="app-actions" aria-hidden="true">
-                  <span class="app-btn">Attach</span>
-                  <span class="app-btn primary">Execute</span>
-                  <span class="app-btn">Clear</span>
-                  <span class="app-status"><i></i> Not attached</span>
+                <div class="xp-editor">
+                  <div class="xp-start">
+                    <p>Welcome to the Xevon executor</p>
+                    <p>Type here to start.</p>
+                  </div>
+                </div>
+                <div class="xp-edstatus">
+                  <span>Tab 1</span>
+                  <span class="xp-edstatus-right">
+                    <span>Ln 1, Col 1</span>
+                    <span>Spaces 4</span>
+                    <span>UTF-8</span>
+                    <span>Luau</span>
+                  </span>
+                </div>
+                <div class="xp-output">
+                  <div class="xp-output-head">
+                    <span class="xp-output-tabs">
+                      <span class="active">Output (1)</span>
+                      <span>Console</span>
+                      <span>Warnings</span>
+                      <span>Errors</span>
+                    </span>
+                    <span class="xp-output-icons">
+                      <span class="xp-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="7" height="8" rx="1"/><path d="M8 5V3h6v8h-2"/></svg></span>
+                      <span class="xp-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 4h10M6 4V2h4v2M5 4l.5 10h5L11 4"/></svg></span>
+                      <span class="xp-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 2v7M5 6l3 3 3-3M3 13h10"/></svg></span>
+                    </span>
+                  </div>
+                  <div class="xp-log"><span class="xp-time">18:02:16</span> <span class="xp-sys">SYS</span> Xevon v1.0.0 ready.</div>
                 </div>
               </div>
-              <aside class="app-side" aria-hidden="true">
-                <p class="side-title">Active clients <span>2</span></p>
-                <div class="client"><i></i><span>Player_01</span><em>Ready</em></div>
-                <div class="client"><i></i><span>Player_02</span><em>Ready</em></div>
-                <p class="side-title">Scripts</p>
-                <div class="script-row"><span>ui_demo.lua</span><em>Open</em></div>
-                <div class="script-row"><span>welcome.lua</span><em>Open</em></div>
+              <aside class="xp-side">
+                <div class="xp-side-tabs">
+                  <span class="active">Explorer</span>
+                  <span>Scripts</span>
+                  <span>Browse</span>
+                </div>
+                <div class="xp-side-body">
+                  <div class="xp-filter">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+                    Filter
+                  </div>
+                  <div class="xp-client-head"><span>Client</span><span class="xp-attach">Attach</span></div>
+                  <div class="xp-client"><span class="xp-dot"></span><span>Roblox</span><span class="xp-no">No client</span></div>
+                  <div class="xp-sep"></div>
+                  <p class="xp-nogame">No game attached.</p>
+                  <p class="xp-nogame-note">Attach to Roblox to load its game tree.</p>
+                </div>
               </aside>
+            </div>
+            <div class="xp-statusbar" aria-hidden="true">
+              <span class="xp-cheat">cheat</span>
+              <span class="xp-dot"></span>
+              <span>Not attached</span>
+              <span class="xp-right">1 line</span>
             </div>
           </div>
         </article>
@@ -286,7 +330,7 @@ label.Parent = gui</code></pre>
           <a href="buy.html">Buy lifetime</a>
           <a href="#features">Features</a>
           <a href="#pricing">Pricing</a>
-          <span class="footer-soon is-soon" aria-disabled="true">Download <span class="soon-tag">Soon</span></span>
+          <a href="download/">Download</a>
           <a href="#community">Community</a>
         </nav>
       </div>

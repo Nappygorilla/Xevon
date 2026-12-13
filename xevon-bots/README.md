@@ -53,7 +53,7 @@ The free web service is enough for the bots and API. It spins down after 15 minu
 | `MONGODB_URI` | Atlas connection string (secret) |
 | `MONGODB_DB` | `xevon` |
 | `GUILD_ID` | `1580995128628088832` |
-| `SITE_URL` | `https://xevon-ojt8dt.freebuff.site` |
+| `SITE_URL` | `https://nappygorilla.github.io/Xevon` |
 | `DISCORD_INVITE` | `https://discord.gg/8b6CGX7jbp` |
 | `AUTO_PING` | `1` |
 | `AUTO_PING_SECONDS` | `600` |

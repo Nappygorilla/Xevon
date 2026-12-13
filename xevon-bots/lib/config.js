@@ -3,7 +3,7 @@ const path = require("node:path");
 const GUILD_ID = process.env.GUILD_ID || "1580995128628088832";
 const SUPPORT_TOKEN = process.env.DISCORD_SUPPORT_TOKEN || "";
 const MOD_TOKEN = process.env.DISCORD_MOD_TOKEN || "";
-const SITE_URL = (process.env.SITE_URL || "https://xevon-ojt8dt.freebuff.site")
+const SITE_URL = (process.env.SITE_URL || "https://nappygorilla.github.io/Xevon")
   .trim()
   .replace(/\/+$/, "");
 const DISCORD_INVITE = process.env.DISCORD_INVITE || "https://discord.gg/8b6CGX7jbp";

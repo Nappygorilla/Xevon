@@ -29,16 +29,19 @@ function publishStatus(readyClient) {
   });
 }
 
-client.once(Events.ClientReady, async (readyClient) => {
-  console.log(`Xevon Guard is online as ${readyClient.user.tag}`);
+async function registerCommands(guild) {
   try {
-    const guild = readyClient.guilds.cache.get(config.guildId);
     if (!guild) throw new Error(`Guild ${config.guildId} was not found`);
     await guild.commands.set(commands.map((command) => command.toJSON()));
     console.log("Moderation commands registered");
   } catch (error) {
     console.error("Moderation command registration failed:", error.message);
   }
+}
+
+client.once(Events.ClientReady, async (readyClient) => {
+  console.log(`Xevon Guard is online as ${readyClient.user.tag}`);
+  await registerCommands(readyClient.guilds.cache.get(config.guildId));
   try {
     readyClient.user.setPresence({
       status: "online",
@@ -61,6 +64,10 @@ client.on(Events.GuildMemberAdd, (member) => {
   handleMemberJoin(member).catch((error) =>
     console.error("Welcome handler failed:", error),
   );
+});
+
+client.on(Events.GuildCreate, (guild) => {
+  if (guild.id === config.guildId) registerCommands(guild);
 });
 
 client.on(Events.Error, (error) => console.error("Moderation client error:", error.message));

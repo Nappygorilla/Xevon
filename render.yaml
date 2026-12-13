@@ -20,8 +20,6 @@ services:
         value: "https://xevon-ojt8dt.freebuff.site"
       - key: DISCORD_INVITE
         value: "https://discord.gg/8b6CGX7jbp"
-      - key: MONGODB_URI
-        sync: false
       - key: MONGODB_DB
         value: "xevon"
       - key: AUTO_PING

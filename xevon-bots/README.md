@@ -38,7 +38,7 @@ If you skip Atlas, the backend runs on local JSON. On Render that data is lost o
 
 Push the project to a Git repository. Then choose one path:
 
-**Blueprint** — New → Blueprint, select the repo. The `render.yaml` at the repo root creates `xevon-backend` with `rootDir: xevon-bots`. Render asks for the two bot tokens and `MONGODB_URI` when you apply it.
+**Blueprint** — New → Blueprint, select the repo. The `render.yaml` at the repo root creates `xevon-backend` with `rootDir: xevon-bots`. Render asks for the two bot tokens when you apply it. Add `MONGODB_URI` later in the Environment tab.
 
 **Manual** — New → Web Service, select the repo, set the root directory to `xevon-bots`, runtime Node, build `npm install`, start `npm start`, health check `/health`. Use Node 24.
 

@@ -1,21 +1,23 @@
 # Xevon
 
-Xevon website, Discord bots and backend for the Xevon Discord server.
+The Xevon website. Static HTML, CSS and JavaScript. There is no bot or API backend.
 
-- **Xevon Support** — tickets, transcripts and keys.
-- **Xevon Guard** — verification, moderation, updates and the website link.
-- **Backend** — `/health`, `/api/status`, `/api/updates`, key checks and a live status page.
+## Pages
 
-The full setup guide is in [xevon-bots/README.md](xevon-bots/README.md). The Render blueprint is [render.yaml](render.yaml).
+- `xevon-site/index.html` — home, features and pricing
+- `xevon-site/download/` — download page
+- `xevon-site/account/` — account preview
+- `xevon-site/buy.html` and `xevon-site/free.html` — key pages
 
 ## Run locally
 
 ```bash
-cd xevon-bots
-npm install
-cp .env.example .env
-# put the two bot tokens and MONGODB_URI in .env
-npm start
+node tools/serve-xevon.mjs
 ```
 
-The service reads `.env` on start. On Render, set the same names in the service environment.
+Open http://localhost:3000.
+
+## Publish
+
+The `Publish the Xevon site` workflow sends `xevon-site` to GitHub Pages.
+In the repository, open Settings > Pages and set Source to **GitHub Actions**.

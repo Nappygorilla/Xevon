@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Your account — Xevon</title>
-    <meta name="description" content="A local account for the Xevon site. Sign in for downloads and dev or staff tools." />
+    <meta name="description" content="A local account for the Xevon site. Sign in for downloads and team tools." />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="https://opiumyyy.github.io/Xevon/account/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Xevon" />
     <meta property="og:title" content="Your account — Xevon" />
-    <meta property="og:description" content="A local account for the Xevon site. Sign in for downloads and dev or staff tools." />
+    <meta property="og:description" content="A local account for the Xevon site. Sign in for downloads and team tools." />
     <meta property="og:url" content="https://opiumyyy.github.io/Xevon/account/" />
     <meta property="og:image" content="https://opiumyyy.github.io/Xevon/assets/og.jpg?v=2" />
     <meta property="og:image:width" content="1200" />
@@ -18,14 +18,14 @@
     <meta property="og:image:alt" content="Xevon — a Roblox executor, simple by design." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Your account — Xevon" />
-    <meta name="twitter:description" content="A local account for the Xevon site. Sign in for downloads and dev or staff tools." />
+    <meta name="twitter:description" content="A local account for the Xevon site. Sign in for downloads and team tools." />
     <meta name="twitter:image" content="https://opiumyyy.github.io/Xevon/assets/og.jpg?v=2" />
     <link rel="icon" href="../assets/icon.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css?v=21" />
-    <link rel="stylesheet" href="account.css?v=2" />
+    <link rel="stylesheet" href="account.css?v=3" />
     <noscript>
       <style>
         @media (max-width: 860px) {
@@ -67,7 +67,7 @@
       <section class="buy-hero wrap" id="accountHero" aria-labelledby="account-title">
         <p class="eyebrow">Accounts</p>
         <h1 id="account-title">One account. <span class="mark">Your access.</span></h1>
-        <p class="sub">A local account for this browser. Dev and staff codes open extra tools.</p>
+        <p class="sub">A local account for this browser. Team codes open extra tools.</p>
       </section>
 
       <div class="acct wrap">
@@ -118,7 +118,7 @@
               </div>
               <div class="acct-field">
                 <label for="createCode">Team code <span class="acct-hint">(optional)</span></label>
-                <input id="createCode" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="For dev and staff accounts" />
+                <input id="createCode" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="For owner, dev and staff accounts" />
               </div>
               <div class="acct-row">
                 <label class="acct-check"><input id="rememberCreate" name="remember" type="checkbox" checked /> Keep me signed in</label>
@@ -134,7 +134,7 @@
           <aside class="acct-side">
             <section class="acct-card" aria-labelledby="roles-title">
               <p class="eyebrow">Roles</p>
-              <h2 id="roles-title">Three levels.</h2>
+              <h2 id="roles-title">Four levels.</h2>
               <p class="sub">Local roles for this preview.</p>
               <ul class="role-list">
                 <li class="role-item">
@@ -148,6 +148,10 @@
                 <li class="role-item">
                   <span class="role-dot staff" aria-hidden="true"></span>
                   <span class="role-copy"><strong>Staff</strong><span>Team overview and staff links.</span></span>
+                </li>
+                <li class="role-item">
+                  <span class="role-dot owner" aria-hidden="true"></span>
+                  <span class="role-copy"><strong>Owner</strong><span>Build upload and every tool.</span></span>
                 </li>
               </ul>
             </section>
@@ -210,6 +214,7 @@
               <p class="sub">Copy the update file for a new build. Change the version, the URL and the hash.</p>
               <pre class="manifest" id="manifest">{
   "version": "1.1.0",
+  "setup": "https://github.com/opiumyyy/Xevon/releases/download/v1.1.0/XevonSetup.exe",
   "url": "https://opiumyyy.github.io/Xevon/xevon/Xevon-1.1.0.zip",
   "sha256": "&lt;SHA256&gt;",
   "notes": "Update notes"
@@ -232,6 +237,57 @@
               <ul class="team-list" id="teamList"></ul>
               <div class="dash-links">
                 <a href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Staff chat in Discord</a>
+              </div>
+            </article>
+
+            <article class="acct-card acct-owner" id="ownerCard" data-min-role="owner" hidden>
+              <p class="eyebrow">Owner tools</p>
+              <h2>Upload a build</h2>
+              <p class="sub">Pick the exe here. The page reads it. You then add the file to GitHub Releases.</p>
+
+              <div class="acct-field">
+                <label for="buildFile">Setup file (.exe)</label>
+                <input id="buildFile" type="file" accept=".exe" />
+                <span class="acct-hint file-info" id="fileInfo" aria-live="polite">No file picked.</span>
+              </div>
+
+              <div class="owner-grid">
+                <div class="acct-field">
+                  <label for="buildVersion">Version</label>
+                  <input id="buildVersion" type="text" inputmode="decimal" placeholder="1.1.0" autocomplete="off" />
+                </div>
+                <div class="acct-field">
+                  <label for="buildTag">Release tag</label>
+                  <input id="buildTag" type="text" placeholder="v1.1.0" autocomplete="off" spellcheck="false" />
+                </div>
+              </div>
+
+              <div class="acct-field">
+                <label for="buildNotes">Notes <span class="acct-hint">(optional)</span></label>
+                <input id="buildNotes" type="text" maxlength="100" placeholder="What changed" />
+              </div>
+
+              <div class="acct-buttons">
+                <button class="btn btn-small" id="makeVersion" type="button">Make version file</button>
+                <button class="btn btn-ghost btn-small" id="copyVersion" type="button" disabled>Copy version file</button>
+                <a class="btn btn-ghost btn-small" href="https://github.com/opiumyyy/Xevon/releases/new" target="_blank" rel="noopener">Open GitHub releases</a>
+              </div>
+
+              <pre class="manifest" id="versionFile" hidden></pre>
+              <p class="acct-status" id="makeStatus" role="status" aria-live="polite"></p>
+
+              <ol class="owner-steps">
+                <li>Pick the exe. The SHA-256 hash shows above.</li>
+                <li>Add the version. The tag fills in as v plus the version.</li>
+                <li>Make the version file and copy it.</li>
+                <li>Open GitHub releases. Make a release with the same tag.</li>
+                <li>Add the exe with the name XevonSetup.exe.</li>
+                <li>Add the update file with the name Xevon-&lt;version&gt;.zip.</li>
+                <li>Paste the copy into xevon/version.json on GitHub.</li>
+              </ol>
+              <div class="dash-links">
+                <a href="https://github.com/opiumyyy/Xevon/edit/main/xevon-site/xevon/version.json" target="_blank" rel="noopener">Edit version file</a>
+                <a href="https://github.com/opiumyyy/Xevon/releases" target="_blank" rel="noopener">All releases</a>
               </div>
             </article>
           </div>
@@ -260,7 +316,7 @@
 
     <script src="../snow.js?v=2" defer></script>
     <script src="../script.js?v=8"></script>
-    <script src="account-config.js?v=1"></script>
-    <script src="account.js?v=3"></script>
+    <script src="account-config.js?v=2"></script>
+    <script src="account.js?v=4"></script>
   </body>
 </html>

@@ -112,17 +112,40 @@
     element.className = "acct-status" + (type ? " is-" + type : "");
   }
 
-  function showTab(which) {
+  function showTab(which, focusTab = false) {
     const create = which === "create";
     tabSignin.setAttribute("aria-selected", String(!create));
     tabCreate.setAttribute("aria-selected", String(create));
+    tabSignin.tabIndex = create ? -1 : 0;
+    tabCreate.tabIndex = create ? 0 : -1;
     signinForm.hidden = create;
     createForm.hidden = !create;
-    (create ? $("createName") : $("signinEmail")).focus();
+    const target = focusTab
+      ? create
+        ? tabCreate
+        : tabSignin
+      : create
+        ? $("createName")
+        : $("signinEmail");
+    target.focus();
   }
 
   tabSignin.addEventListener("click", () => showTab("signin"));
   tabCreate.addEventListener("click", () => showTab("create"));
+
+  document.querySelector(".acct-tabs").addEventListener("keydown", (event) => {
+    const tabs = [tabSignin, tabCreate];
+    const index = tabs.indexOf(document.activeElement);
+    if (index === -1) return;
+    let next = null;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    showTab(next === 1 ? "create" : "signin", true);
+  });
 
   function startSession(id, rememberMe) {
     const data = JSON.stringify({
@@ -198,6 +221,7 @@
   }
 
   function enter(account, focusHeading = true) {
+    $("accountHero").hidden = true;
     authPanel.hidden = true;
     dashboard.hidden = false;
 
@@ -233,6 +257,7 @@
 
   function exit() {
     clearSession();
+    $("accountHero").hidden = false;
     dashboard.hidden = true;
     authPanel.hidden = false;
     signinForm.reset();

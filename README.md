@@ -1,6 +1,6 @@
 # Xevon
 
-The Xevon website. Static HTML, CSS and JavaScript. There is no backend.
+The Xevon website. Static HTML, CSS and JavaScript. There is no bot or API backend.
 
 ## Pages
 

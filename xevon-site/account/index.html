@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your account — Xevon</title>
+    <meta name="description" content="A local account for the Xevon site. Sign in for downloads and dev or staff tools." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://opiumyyy.github.io/Xevon/account/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Xevon" />
+    <meta property="og:title" content="Your account — Xevon" />
+    <meta property="og:description" content="A local account for the Xevon site. Sign in for downloads and dev or staff tools." />
+    <meta property="og:url" content="https://opiumyyy.github.io/Xevon/account/" />
+    <meta property="og:image" content="https://opiumyyy.github.io/Xevon/assets/og.jpg?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Xevon — a Roblox executor, simple by design." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Your account — Xevon" />
+    <meta name="twitter:description" content="A local account for the Xevon site. Sign in for downloads and dev or staff tools." />
+    <meta name="twitter:image" content="https://opiumyyy.github.io/Xevon/assets/og.jpg?v=2" />
+    <link rel="icon" href="../assets/icon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css?v=21" />
+    <link rel="stylesheet" href="account.css?v=2" />
+    <noscript>
+      <style>
+        @media (max-width: 860px) {
+          .nav-toggle { display: none; }
+          .nav-inner { height: auto; min-height: 64px; padding: 12px 0; flex-wrap: wrap; }
+          .nav-links { display: flex; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 16px; width: 100%; margin: 0; padding: 12px 0 0; background: none; border: 0; box-shadow: none; }
+          .nav-links .btn { width: auto; }
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="has-snow">
+    <canvas class="snow" data-snow aria-hidden="true"></canvas>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <div class="nav-inner">
+        <a class="brand" href="../index.html" aria-label="Xevon home">
+          <span class="brand-mark"><img src="../assets/icon.jpg" alt="" width="28" height="28" /></span>
+          <span class="brand-name">XEVON</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="navLinks" aria-label="Main">
+          <a href="../index.html">Home</a>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#pricing">Pricing</a>
+          <a href="../download/">Download</a>
+          <a href="../index.html#community">Community</a>
+          <a href="./" aria-current="page">Account</a>
+          <a class="btn btn-small nav-cta-mobile" href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Join the Discord</a>
+        </nav>
+        <a class="btn btn-small nav-cta" href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Join the Discord</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="buy-hero wrap" id="accountHero" aria-labelledby="account-title">
+        <p class="eyebrow">Accounts</p>
+        <h1 id="account-title">One account. <span class="mark">Your access.</span></h1>
+        <p class="sub">A local account for this browser. Dev and staff codes open extra tools.</p>
+      </section>
+
+      <div class="acct wrap">
+        <div class="acct-layout" id="authPanel">
+          <section class="acct-card acct-auth" aria-labelledby="auth-title">
+            <p class="eyebrow">Sign in</p>
+            <h2 id="auth-title">Welcome to Xevon.</h2>
+            <p class="sub">Sign in on this browser. The account is not on a server yet.</p>
+
+            <div class="acct-tabs" role="tablist" aria-label="Account form">
+              <button class="acct-tab" id="tabSignin" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="signinForm">Sign in</button>
+              <button class="acct-tab" id="tabCreate" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="createForm">Create account</button>
+            </div>
+
+            <form class="acct-form" id="signinForm" role="tabpanel" aria-labelledby="tabSignin" novalidate>
+              <div class="acct-field">
+                <label for="signinEmail">Email</label>
+                <input id="signinEmail" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="acct-field">
+                <label for="signinPassword">Password</label>
+                <input id="signinPassword" name="password" type="password" autocomplete="current-password" required />
+              </div>
+              <div class="acct-row">
+                <label class="acct-check"><input id="remember" name="remember" type="checkbox" checked /> Keep me signed in</label>
+              </div>
+              <button class="btn acct-submit" id="signinButton" type="submit">Sign in</button>
+              <p class="acct-status" id="signinStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <form class="acct-form" id="createForm" role="tabpanel" aria-labelledby="tabCreate" hidden novalidate>
+              <div class="acct-field">
+                <label for="createName">Name</label>
+                <input id="createName" name="name" type="text" autocomplete="nickname" maxlength="24" required />
+              </div>
+              <div class="acct-field">
+                <label for="createEmail">Email</label>
+                <input id="createEmail" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="acct-field">
+                <label for="createPassword">Password</label>
+                <input id="createPassword" name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="createPasswordHint" required />
+                <span class="acct-hint" id="createPasswordHint">8 or more characters. Use at least one letter and one number.</span>
+              </div>
+              <div class="acct-field">
+                <label for="createPassword2">Repeat password</label>
+                <input id="createPassword2" name="password2" type="password" autocomplete="new-password" required />
+              </div>
+              <div class="acct-field">
+                <label for="createCode">Team code <span class="acct-hint">(optional)</span></label>
+                <input id="createCode" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="For dev and staff accounts" />
+              </div>
+              <div class="acct-row">
+                <label class="acct-check"><input id="rememberCreate" name="remember" type="checkbox" checked /> Keep me signed in</label>
+              </div>
+              <button class="btn acct-submit" id="createButton" type="submit">Create account</button>
+              <p class="acct-status" id="createStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="acct-note">Local account. It stays in this browser and is not on a server. Roles and tools are a preview. Use a password you do not use on other sites.</p>
+            <noscript><p class="acct-note">Sign in needs JavaScript. Turn it on to use your account.</p></noscript>
+          </section>
+
+          <aside class="acct-side">
+            <section class="acct-card" aria-labelledby="roles-title">
+              <p class="eyebrow">Roles</p>
+              <h2 id="roles-title">Three levels.</h2>
+              <p class="sub">Local roles for this preview.</p>
+              <ul class="role-list">
+                <li class="role-item">
+                  <span class="role-dot" aria-hidden="true"></span>
+                  <span class="role-copy"><strong>Regular</strong><span>Keys, downloads and server news.</span></span>
+                </li>
+                <li class="role-item">
+                  <span class="role-dot dev" aria-hidden="true"></span>
+                  <span class="role-copy"><strong>Dev</strong><span>Release desk and update file tools.</span></span>
+                </li>
+                <li class="role-item">
+                  <span class="role-dot staff" aria-hidden="true"></span>
+                  <span class="role-copy"><strong>Staff</strong><span>Team overview and staff links.</span></span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="acct-card" aria-labelledby="help-title">
+              <p class="eyebrow">Need help?</p>
+              <h2 id="help-title">Ask in Discord.</h2>
+              <p class="sub">Staff never ask for your password or a 2FA code.</p>
+              <div class="acct-buttons">
+                <a class="btn btn-ghost btn-small" href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Join the Discord</a>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <section id="dashboard" hidden aria-labelledby="dash-title">
+          <div class="acct-dash-head">
+            <div>
+              <p class="eyebrow">Signed in</p>
+              <h1 id="dash-title" tabindex="-1">Hi, <span id="dashName">there</span>.</h1>
+              <p class="sub" id="dashEmail"></p>
+            </div>
+            <div class="acct-dash-actions">
+              <span class="role-badge" id="dashRole">Regular</span>
+              <button class="btn btn-ghost btn-small" id="signOut" type="button">Sign out</button>
+            </div>
+          </div>
+
+          <div class="acct-dash-grid">
+            <article class="acct-card">
+              <p class="eyebrow">Access</p>
+              <h2 id="accessTitle">Regular account</h2>
+              <p class="sub" id="accessText">Keys, downloads and server news.</p>
+              <ul class="access-list" id="accessList"></ul>
+            </article>
+
+            <article class="acct-card">
+              <p class="eyebrow">Key</p>
+              <h2>Get a key</h2>
+              <p class="sub">A key is separate from this local account. Get a free key or buy the lifetime key.</p>
+              <div class="acct-buttons">
+                <a class="btn btn-small" href="../free.html">Get a free key</a>
+                <a class="btn btn-ghost btn-small" href="../buy.html">Buy lifetime</a>
+              </div>
+            </article>
+
+            <article class="acct-card">
+              <p class="eyebrow">App</p>
+              <h2>Download</h2>
+              <p class="sub">Get the Windows build. Xevon updates itself on start.</p>
+              <div class="acct-buttons">
+                <a class="btn btn-small" href="../download/">Open download</a>
+                <a class="btn btn-ghost btn-small" href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Discord</a>
+              </div>
+            </article>
+
+            <article class="acct-card" id="devCard" data-min-role="dev" hidden>
+              <p class="eyebrow">Dev tools</p>
+              <h2>Release desk</h2>
+              <p class="sub">Copy the update file for a new build. Change the version, the URL and the hash.</p>
+              <pre class="manifest" id="manifest">{
+  "version": "1.1.0",
+  "url": "https://opiumyyy.github.io/Xevon/xevon/Xevon-1.1.0.zip",
+  "sha256": "&lt;SHA256&gt;",
+  "notes": "Update notes"
+}</pre>
+              <div class="acct-buttons">
+                <button class="btn btn-ghost btn-small" id="copyManifest" type="button">Copy update file</button>
+                <a class="btn btn-ghost btn-small" href="../download/">Setup file</a>
+              </div>
+              <div class="dash-links">
+                <a href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Changelog in Discord</a>
+                <a href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Script board in Discord</a>
+              </div>
+            </article>
+
+            <article class="acct-card" id="staffCard" data-min-role="staff" hidden>
+              <p class="eyebrow">Staff tools</p>
+              <h2>Team</h2>
+              <p class="sub">Accounts saved in this browser.</p>
+              <div class="team-stats" id="teamStats"></div>
+              <ul class="team-list" id="teamList"></ul>
+              <div class="dash-links">
+                <a href="https://discord.gg/8b6CGX7jbp" target="_blank" rel="noopener">Staff chat in Discord</a>
+              </div>
+            </article>
+          </div>
+          <p class="acct-note">Local account: saved in this browser. Roles and tools are a preview, not server access.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p class="footer-big">Scripting made simple.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../buy.html">Buy lifetime</a>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#pricing">Pricing</a>
+          <a href="../download/">Download</a>
+          <a href="../index.html#community">Community</a>
+          <a href="./" aria-current="page">Account</a>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>© 2026 Xevon. Not affiliated with Roblox Corporation.</p>
+        <p>Official Xevon site</p>
+      </div>
+    </footer>
+
+    <script src="../snow.js?v=2" defer></script>
+    <script src="../script.js?v=8"></script>
+    <script src="account-config.js?v=1"></script>
+    <script src="account.js?v=3"></script>
+  </body>
+</html>

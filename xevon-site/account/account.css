@@ -1,0 +1,212 @@
+/* Account page */
+
+.acct { padding-bottom: 96px; }
+
+.acct-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.acct-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+.acct-auth {
+  border-color: rgba(234, 179, 8, 0.35);
+  background: radial-gradient(120% 90% at 100% 0%, rgba(234, 179, 8, 0.08), transparent 60%), var(--panel);
+}
+
+.acct-card h2 {
+  margin-top: 6px;
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.acct-card .sub { margin-top: 8px; font-size: 13px; }
+
+.acct-side { display: grid; gap: 16px; }
+
+.acct-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #070707;
+}
+
+.acct-tab {
+  flex: 1;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acct-tab:hover { color: var(--text); }
+.acct-tab[aria-selected="true"] { background: #171717; color: var(--text); box-shadow: inset 0 0 0 1px #2a2a2a; }
+.acct-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.acct-form { display: grid; gap: 14px; margin-top: 20px; }
+.acct-field { display: grid; gap: 6px; }
+.acct-field label { color: #d4d4d8; font-size: 12px; font-weight: 600; }
+.acct-field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  background: #070707;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+.acct-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.12);
+}
+.acct-hint { color: #9ca3af; font-size: 11px; line-height: 1.5; }
+
+.acct-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.acct-check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; cursor: pointer; }
+.acct-check input { width: 15px; height: 15px; accent-color: var(--accent); }
+
+.acct-submit { width: 100%; padding: 13px 16px; font-size: 14px; }
+.acct-status { min-height: 18px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.acct-status.is-error { color: #fca5a5; }
+
+.acct-note {
+  margin-top: 18px;
+  padding: 10px 12px;
+  border: 1px solid rgba(234, 179, 8, 0.25);
+  border-radius: 8px;
+  background: rgba(234, 179, 8, 0.06);
+  color: #d4d4d8;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.role-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.role-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+.role-dot { flex-shrink: 0; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #52525b; }
+.role-dot.dev { background: #93c5fd; }
+.role-dot.staff { background: var(--accent); }
+.role-copy { display: grid; gap: 2px; }
+.role-copy strong { font-size: 12px; font-weight: 600; }
+.role-copy span { color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+#dashboard { padding-top: 48px; }
+
+.acct-dash-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.acct-dash-head h1 { margin-top: 8px; font-family: var(--display); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; }
+.acct-dash-head .sub { margin-top: 6px; font-size: 13px; }
+.acct-dash-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  background: #141414;
+  color: #d4d4d8;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.role-badge.role-dev { border-color: rgba(147, 197, 253, 0.4); background: rgba(59, 130, 246, 0.1); color: #93c5fd; }
+.role-badge.role-staff { border-color: rgba(234, 179, 8, 0.35); background: rgba(234, 179, 8, 0.1); color: var(--accent); }
+
+.acct-dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.acct-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+.access-list { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; color: #d4d4d8; font-size: 13px; }
+.access-list li::before { content: "\2713"; margin-right: 8px; color: var(--accent); }
+
+.manifest {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  background: #070707;
+  color: #d4d4d8;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dash-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+.dash-links a { text-decoration: underline; text-underline-offset: 3px; }
+.dash-links a:hover { color: var(--text); }
+
+.team-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.stat-pill {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 11px;
+}
+.stat-pill strong { color: var(--text); }
+
+.team-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+}
+.team-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-row .role-badge { margin-left: auto; flex-shrink: 0; padding: 3px 7px; font-size: 8px; }
+.team-empty { margin-top: 14px; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 980px) {
+  .acct-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  .acct-dash-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .acct-card { padding: 22px; border-radius: 16px; }
+  #dashboard { padding-top: 32px; }
+  .acct-dash-head { margin-bottom: 16px; }
+  .acct-dash-grid { gap: 12px; }
+  .acct-buttons .btn { flex: 1; }
+}

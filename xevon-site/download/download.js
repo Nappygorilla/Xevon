@@ -5,46 +5,63 @@
   const downloadNote = document.getElementById("downloadNote");
   const getKey = document.getElementById("getKey");
   const keyNote = document.getElementById("keyNote");
-  const setupUrl = downloadBtn ? downloadBtn.getAttribute("href") : "../xevon/XevonSetup.exe";
+  const localSetup = "../xevon/XevonSetup.exe";
+  const releaseRe = /^https:\/\/github\.com\/opiumyyy\/Xevon\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
 
-  const showVersion = async () => {
+  const showSetup = (url, note) => {
+    downloadBtn.removeAttribute("aria-disabled");
+    downloadBtn.removeAttribute("tabindex");
+    downloadBtn.setAttribute("href", url);
+    downloadBtn.classList.remove("is-disabled");
+    downloadNote.textContent = note;
+  };
+
+  const hideSetup = (note) => {
+    downloadBtn.setAttribute("aria-disabled", "true");
+    downloadBtn.setAttribute("tabindex", "-1");
+    downloadBtn.removeAttribute("href");
+    downloadBtn.classList.add("is-disabled");
+    downloadNote.textContent = note;
+  };
+
+  const checkLocalSetup = async () => {
     try {
-      const res = await fetch("../xevon/version.json?ts=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("no manifest");
-      const data = await res.json();
-      const version = String(data.version || "").trim();
-      if (/^\d+(?:\.\d+){2,3}(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) {
-        versionEl.textContent = version;
-        versionNote.textContent = "The app checks this version on every start.";
+      const res = await fetch(localSetup + "?ts=" + Date.now(), { method: "HEAD", cache: "no-store" });
+      if (res.ok) {
+        showSetup(localSetup, "The setup file is ready. Windows 10 or 11, 64-bit.");
       } else {
-        versionEl.textContent = "Not published yet";
-        versionNote.textContent = "The first build is not published yet.";
+        hideSetup("The first build is not uploaded yet. Check back soon.");
       }
     } catch {
-      versionEl.textContent = "Not published yet";
-      versionNote.textContent = "The first build is not published yet.";
+      hideSetup("Could not check the setup file. Try the download button.");
     }
   };
 
-  const showSetup = async () => {
+  const showRelease = async () => {
+    let data = null;
     try {
-      const res = await fetch(setupUrl + "?ts=" + Date.now(), { method: "HEAD", cache: "no-store" });
-      if (res.ok) {
-        downloadBtn.removeAttribute("aria-disabled");
-        downloadBtn.removeAttribute("tabindex");
-        downloadBtn.setAttribute("href", setupUrl);
-        downloadBtn.classList.remove("is-disabled");
-        downloadNote.textContent = "The setup file is ready. Windows 10 or 11, 64-bit.";
-      } else {
-        downloadBtn.setAttribute("aria-disabled", "true");
-        downloadBtn.setAttribute("tabindex", "-1");
-        downloadBtn.removeAttribute("href");
-        downloadBtn.classList.add("is-disabled");
-        downloadNote.textContent = "The first build is not uploaded yet. Check back soon.";
-      }
+      const res = await fetch("../xevon/version.json?ts=" + Date.now(), { cache: "no-store" });
+      if (res.ok) data = await res.json();
     } catch {
-      downloadNote.textContent = "Could not check the setup file. Try the download button.";
+      data = null;
     }
+
+    const version = String(data && data.version ? data.version : "").trim();
+    if (/^\d+(?:\.\d+){2,3}(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) {
+      versionEl.textContent = version;
+      versionNote.textContent = "The app checks this version on every start.";
+    } else {
+      versionEl.textContent = "Not published yet";
+      versionNote.textContent = "The first build is not published yet.";
+    }
+
+    const setup = String(data && data.setup ? data.setup : "").trim();
+    if (releaseRe.test(setup)) {
+      showSetup(setup, "The setup file is on GitHub Releases. Windows 10 or 11, 64-bit.");
+      return;
+    }
+
+    await checkLocalSetup();
   };
 
   const showKey = () => {
@@ -60,8 +77,7 @@
   };
 
   if (versionEl && versionNote && downloadBtn && downloadNote && getKey && keyNote) {
-    showVersion();
-    showSetup();
+    showRelease();
     showKey();
   }
 })();

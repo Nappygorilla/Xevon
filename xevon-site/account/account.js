@@ -9,7 +9,7 @@
   const MAX_FAILS = 5;
   const LOCK_MS = 30000;
 
-  const roleRank = { reg: 1, dev: 2, staff: 3 };
+  const roleRank = { reg: 1, dev: 2, staff: 3, owner: 4 };
   const roleInfo = {
     reg: {
       label: "Regular",
@@ -28,6 +28,12 @@
       title: "Staff account",
       text: "Team overview and staff links, plus everything in a regular account.",
       items: ["Team overview", "Staff links", "Every regular feature"],
+    },
+    owner: {
+      label: "Owner",
+      title: "Owner account",
+      text: "Build upload and every other tool.",
+      items: ["Upload builds", "Release desk", "Team overview"],
     },
   };
 
@@ -184,7 +190,7 @@
     list.replaceChildren();
 
     const count = (role) => accounts.filter((a) => a.role === role).length;
-    [["All", accounts.length], ["Regular", count("reg")], ["Dev", count("dev")], ["Staff", count("staff")]].forEach(
+    [["All", accounts.length], ["Owner", count("owner")], ["Staff", count("staff")], ["Dev", count("dev")], ["Regular", count("reg")]].forEach(
       ([label, value]) => {
         const pill = document.createElement("span");
         pill.className = "stat-pill";
@@ -249,7 +255,7 @@
       section.hidden = rank < roleRank[section.dataset.minRole];
     });
 
-    if (account.role === "staff") renderTeam(readAccounts());
+    if (rank >= roleRank.staff) renderTeam(readAccounts());
 
     document.title = "Your account — Xevon";
     window.scrollTo(0, 0);
@@ -276,6 +282,7 @@
   async function roleForCode(code) {
     if (!code) return "reg";
     const hash = await sha256Hex(code.trim().toUpperCase());
+    if (TEAM_CODES.owner && safeEqual(hash, TEAM_CODES.owner)) return "owner";
     if (TEAM_CODES.dev && safeEqual(hash, TEAM_CODES.dev)) return "dev";
     if (TEAM_CODES.staff && safeEqual(hash, TEAM_CODES.staff)) return "staff";
     return null;
@@ -423,6 +430,112 @@
     }
     setTimeout(() => {
       button.textContent = "Copy update file";
+    }, 2200);
+  });
+
+  const OWNER_REPO = "opiumyyy/Xevon";
+  const OWNER_EXE_MAX = 300 * 1024 * 1024;
+  const ownerFile = { hash: "", size: 0 };
+
+  const buildFile = $("buildFile");
+  const fileInfo = $("fileInfo");
+  const buildVersion = $("buildVersion");
+  const buildTag = $("buildTag");
+  const buildNotes = $("buildNotes");
+  const makeVersion = $("makeVersion");
+  const copyVersion = $("copyVersion");
+  const versionFile = $("versionFile");
+  const makeStatus = $("makeStatus");
+
+  const sizeText = (bytes) =>
+    bytes >= 1024 * 1024
+      ? (bytes / (1024 * 1024)).toFixed(1) + " MB"
+      : Math.max(1, Math.round(bytes / 1024)) + " KB";
+
+  const clearVersionFile = () => {
+    versionFile.hidden = true;
+    copyVersion.disabled = true;
+    setStatus(makeStatus, "", "");
+  };
+
+  buildFile.addEventListener("change", async () => {
+    ownerFile.hash = "";
+    ownerFile.size = 0;
+    clearVersionFile();
+    const file = buildFile.files && buildFile.files[0];
+    if (!file) {
+      fileInfo.textContent = "No file picked.";
+      return;
+    }
+    if (!/\.exe$/i.test(file.name)) {
+      fileInfo.textContent = "Pick the .exe setup file.";
+      buildFile.value = "";
+      return;
+    }
+    if (file.size > OWNER_EXE_MAX) {
+      fileInfo.textContent = "This file is too big to check here. GitHub takes files up to 2 GB.";
+      buildFile.value = "";
+      return;
+    }
+    fileInfo.textContent = "Checking " + file.name + " ...";
+    try {
+      const buffer = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256", buffer);
+      const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+      ownerFile.hash = hash;
+      ownerFile.size = file.size;
+      fileInfo.textContent = file.name + " \u00b7 " + sizeText(file.size) + " \u00b7 SHA-256 " + hash;
+    } catch {
+      fileInfo.textContent = "Could not read the file. Try again.";
+    }
+  });
+
+  [buildVersion, buildTag, buildNotes].forEach((input) => {
+    input.addEventListener("input", clearVersionFile);
+  });
+
+  makeVersion.addEventListener("click", () => {
+    setStatus(makeStatus, "", "");
+    if (!ownerFile.hash) {
+      setStatus(makeStatus, "Pick the .exe first.", "error");
+      buildFile.focus();
+      return;
+    }
+    const version = buildVersion.value.trim();
+    if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) {
+      setStatus(makeStatus, "Add a version like 1.1.0.", "error");
+      buildVersion.focus();
+      return;
+    }
+    const tag = buildTag.value.trim() || "v" + version;
+    if (!/^[A-Za-z0-9._-]{1,40}$/.test(tag)) {
+      setStatus(makeStatus, "Use a tag like v1.1.0. Letters, numbers, dots and dashes only.", "error");
+      buildTag.focus();
+      return;
+    }
+    const base = "https://github.com/" + OWNER_REPO + "/releases/download/" + tag + "/";
+    const data = {
+      version,
+      setup: base + "XevonSetup.exe",
+      url: base + "Xevon-" + version + ".zip",
+      sha256: ownerFile.hash,
+      notes: buildNotes.value.trim() || "Update notes",
+    };
+    versionFile.textContent = JSON.stringify(data, null, 2) + "\n";
+    versionFile.hidden = false;
+    copyVersion.disabled = false;
+    setStatus(makeStatus, "The version file is ready. Copy it and put it at xevon/version.json.");
+  });
+
+  copyVersion.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(versionFile.textContent);
+      copyVersion.textContent = "Copied";
+    } catch {
+      copyVersion.textContent = "Select the text and copy";
+    }
+    setTimeout(() => {
+      copyVersion.textContent = "Copy version file";
     }, 2200);
   });
 

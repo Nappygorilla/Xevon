@@ -252,7 +252,8 @@
     if (account.role === "staff") renderTeam(readAccounts());
 
     document.title = "Your account — Xevon";
-    if (focusHeading) $("dash-title").focus();
+    window.scrollTo(0, 0);
+    if (focusHeading) $("dash-title").focus({ preventScroll: true });
   }
 
   function exit() {
@@ -267,6 +268,7 @@
     setStatus(signinStatus, "", "");
     setStatus(createStatus, "", "");
     showTab("signin");
+    window.scrollTo(0, 0);
   }
 
   $("signOut").addEventListener("click", exit);

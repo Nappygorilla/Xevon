@@ -474,26 +474,6 @@ a.platform:hover { border-color: #3f3f46; background: #111; }
   .snow { display: none; }
 }
 
-/* Live status band */
-.live-band { padding: 84px 0; border-top: 1px solid var(--line); }
-.live-inner { display: grid; gap: 32px; }
-.live-head { max-width: 620px; }
-.live-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.live-card { display: grid; gap: 14px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
-.live-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.live-pill { font-size: 20px; font-weight: 600; color: var(--text); }
-.live-pill.is-ok { color: #7ed6a5; }
-.live-pill.is-down { color: #ff8f8f; }
-.live-update { display: grid; gap: 10px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.live-update strong { font-size: 18px; }
-.live-update p { margin: 0; max-width: 70ch; color: var(--muted, #8a8a8a); }
-.live-update time { font-size: 12px; color: var(--muted, #8a8a8a); }
-
-@media (max-width: 860px) {
-  .live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .live-band { padding: 60px 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -214,6 +214,7 @@
               <p class="sub">Copy the update file for a new build. Change the version, the URL and the hash.</p>
               <pre class="manifest" id="manifest">{
   "version": "1.1.0",
+  "setup": "https://github.com/opiumyyy/Xevon/releases/download/v1.1.0/XevonSetup.exe",
   "url": "https://opiumyyy.github.io/Xevon/xevon/Xevon-1.1.0.zip",
   "sha256": "&lt;SHA256&gt;",
   "notes": "Update notes"
@@ -247,13 +248,13 @@
               <div class="acct-field">
                 <label for="buildFile">Setup file (.exe)</label>
                 <input id="buildFile" type="file" accept=".exe" />
-                <span class="acct-hint file-info" id="fileInfo">No file picked.</span>
+                <span class="acct-hint file-info" id="fileInfo" aria-live="polite">No file picked.</span>
               </div>
 
               <div class="owner-grid">
                 <div class="acct-field">
                   <label for="buildVersion">Version</label>
-                  <input id="buildVersion" type="text" inputmode="numeric" placeholder="1.1.0" autocomplete="off" />
+                  <input id="buildVersion" type="text" inputmode="decimal" placeholder="1.1.0" autocomplete="off" />
                 </div>
                 <div class="acct-field">
                   <label for="buildTag">Release tag</label>

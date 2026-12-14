@@ -435,7 +435,7 @@
 
   const OWNER_REPO = "opiumyyy/Xevon";
   const OWNER_EXE_MAX = 300 * 1024 * 1024;
-  const ownerFile = { hash: "", size: 0 };
+  const ownerFile = { hash: "" };
 
   const buildFile = $("buildFile");
   const fileInfo = $("fileInfo");
@@ -460,7 +460,6 @@
 
   buildFile.addEventListener("change", async () => {
     ownerFile.hash = "";
-    ownerFile.size = 0;
     clearVersionFile();
     const file = buildFile.files && buildFile.files[0];
     if (!file) {
@@ -483,7 +482,6 @@
       const digest = await crypto.subtle.digest("SHA-256", buffer);
       const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
       ownerFile.hash = hash;
-      ownerFile.size = file.size;
       fileInfo.textContent = file.name + " \u00b7 " + sizeText(file.size) + " \u00b7 SHA-256 " + hash;
     } catch {
       fileInfo.textContent = "Could not read the file. Try again.";

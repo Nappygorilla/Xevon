@@ -1,12 +1,12 @@
 // Xevon free key settings.
 //
-// 1. workInkUrl: your short Work.ink link, for example "https://work.ink/abc/xevon".
-//    In the Work.ink dashboard, set the link destination to:
-//    https://opiumyyy.github.io/Xevon/free.html?token={TOKEN}
+// workInkUrl: the Work.ink link for Xevon free keys.
+// In the Work.ink dashboard, set the link destination to:
+//   https://opiumyyy.github.io/Xevon/free.html?token={TOKEN}
+// Work.ink adds the one-time token to the link.
 //
-// The page shows the Work.ink token. The executor checks it. Do not check it here.
-// Until workInkUrl is filled, the page shows "Free keys are not open yet."
+// The page shows the token. The executor checks it. Do not check it here.
 
 window.XEVON_KEY = {
-  workInkUrl: "",
+  workInkUrl: "https://work.ink/2WZq/xevon-key-system",
 };

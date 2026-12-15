@@ -116,3 +116,25 @@ drop trigger if exists xevon_on_auth_user_created on auth.users;
 create trigger xevon_on_auth_user_created
   after insert on auth.users
   for each row execute function public.xevon_handle_new_user();
+
+-- Make profiles for accounts that already exist (for example, an account
+-- made before this script ran).
+insert into public.profiles (id, name, role)
+select
+  u.id,
+  case
+    when char_length(left(trim(coalesce(u.raw_user_meta_data ->> 'name', '')), 24)) >= 2
+      then left(trim(coalesce(u.raw_user_meta_data ->> 'name', '')), 24)
+    else 'User'
+  end,
+  coalesce(
+    (
+      select tc.role
+        from public.team_codes tc
+       where tc.code_hash = encode(sha256(convert_to(upper(trim(u.raw_user_meta_data ->> 'code')), 'UTF8')), 'hex')
+    ),
+    'reg'
+  )
+from auth.users u
+where u.id is not null
+on conflict (id) do nothing;

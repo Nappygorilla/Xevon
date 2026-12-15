@@ -137,23 +137,19 @@
 
   function toSession(data, prev = null) {
     if (!data || typeof data.access_token !== "string" || !data.access_token) return null;
-    const user = data.user && typeof data.user.id === "string" ? data.user : null;
-    const fallback = prev
-      ? { id: prev.uid, email: prev.email, user_metadata: { name: prev.name } }
-      : null;
-    const who = user || fallback;
+    const who = data.user && typeof data.user.id === "string" ? data.user : prev;
     if (!who) return null;
+    const uid = who.id || (prev ? prev.uid : "");
+    if (!uid) return null;
     const expAt = Number(data.expires_at);
     const expiresIn = Number(data.expires_in);
     const exp = expAt > 0 ? (expAt > 1e12 ? expAt : expAt * 1000) : Date.now() + (expiresIn > 0 ? expiresIn : 3600) * 1000;
-    const meta = who.user_metadata && typeof who.user_metadata === "object" ? who.user_metadata : {};
     return {
       token: data.access_token,
       refresh: typeof data.refresh_token === "string" ? data.refresh_token : prev && prev.refresh ? prev.refresh : "",
       exp,
-      uid: who.id,
+      uid,
       email: typeof who.email === "string" ? who.email : prev ? prev.email : "",
-      name: typeof meta.name === "string" ? meta.name : "",
       remember: prev ? prev.remember !== false : true,
     };
   }
@@ -207,10 +203,16 @@
     return String(data.msg || data.message || data.error_description || "").toLowerCase();
   }
 
+  function isBadPassword(data) {
+    const code = errorCode(data);
+    const msg = errorText(data);
+    return code === "invalid_credentials" || msg.includes("invalid login credentials");
+  }
+
   function signInError(data) {
     const code = errorCode(data);
     const msg = errorText(data);
-    if (code === "invalid_credentials" || msg.includes("invalid login credentials")) {
+    if (isBadPassword(data)) {
       return "Email or password is not correct.";
     }
     if (code === "email_not_confirmed" || msg.includes("email not confirmed")) {
@@ -292,12 +294,7 @@
     if (!row || typeof row.name !== "string" || !roleRank[row.role]) {
       throw new Error("profile");
     }
-    return {
-      id: row.id,
-      name: row.name || "User",
-      role: row.role,
-      createdAt: String(row.created_at || ""),
-    };
+    return { name: row.name || "User", role: row.role };
   }
 
   function renderTeam(rows) {
@@ -583,7 +580,7 @@
         body: { email, password },
       });
       if (!res.ok) {
-        if (res.status === 400 || res.status === 401) {
+        if ((res.status === 400 || res.status === 401) && isBadPassword(res.data)) {
           if (registerFail()) return;
         }
         setStatus(signinStatus, signInError(res.data), "error");
@@ -739,19 +736,13 @@
     if (!token) return null;
     const res = await authFetch("/user", { token });
     if (!res.ok || !res.data || typeof res.data.id !== "string") return null;
-    const expAt = Number(params.get("expires_at"));
-    const expiresIn = Number(params.get("expires_in"));
-    const exp = expAt > 0 ? (expAt > 1e12 ? expAt : expAt * 1000) : Date.now() + (expiresIn > 0 ? expiresIn : 3600) * 1000;
-    const meta = res.data.user_metadata && typeof res.data.user_metadata === "object" ? res.data.user_metadata : {};
-    return {
-      token,
-      refresh: params.get("refresh_token") || "",
-      exp,
-      uid: res.data.id,
-      email: typeof res.data.email === "string" ? res.data.email : "",
-      name: typeof meta.name === "string" ? meta.name : "",
-      remember: true,
-    };
+    return toSession({
+      access_token: token,
+      refresh_token: params.get("refresh_token") || "",
+      expires_at: params.get("expires_at"),
+      expires_in: params.get("expires_in"),
+      user: { id: res.data.id, email: res.data.email },
+    });
   }
 
   function clearOldLocalAccounts() {
